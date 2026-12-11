@@ -1,1036 +1,952 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Penghui Yang</title>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="Penghui Yang is a PhD student at NTU.">
-    <meta name="keywords" content="Penghui Yang,Natural Language Processing,Machine Learning,Knowledge Distillation,Speculative Decoding">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" integrity="sha384-WskhaSGFgHYWDcbwN70/dfYBj47jz9qbsMId/iRN3ewGhXQFZCSftd1LZCfmhktB" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
-    <link rel="shortcut icon" href="static/img/favicon.ico">
-
-    <!--[if lt IE 9]>
-      <script src="http://cdn.bootcss.com/html5shiv/3.7.2/html5shiv.min.js"></script>
-      <script src="http://cdn.bootcss.com/respond.js/1.4.2/respond.min.js"></script>
-    <![endif]-->
-
-    <style type="text/css">
-/* Color Scheme: Orange / Yellow */
-:root {
-    --background-color: #fefbf5;
-    --highlight-color: #b6274e;
-    --main-color: #684e43;
-    --link-color: #86985c;
-    --link-color-hover: #8e6e29;
-    --secondary-link-color: #6d8436;
-    --secondary-link-border-color: #a5af97;
-    --secondary-content-background-color: #fffefc;
-    --link-button-background-color: #fffdfa;
-    /* a8826c 324d67 */
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penghui Yang</title>
+<meta name="description" content="Penghui Yang is a PhD candidate at Nanyang Technological University, working on knowledge distillation, speculative decoding, and AI for Science.">
+<meta name="keywords" content="Penghui Yang,Natural Language Processing,Machine Learning,Knowledge Distillation,Speculative Decoding,AI for Science">
+<link rel="shortcut icon" href="static/img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- 楷体 for 杨鹏辉 only: Google serves a 3-glyph subset (~2KB) via the text= parameter -->
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&text=%E6%9D%A8%E9%B9%8F%E8%BE%89&display=swap" rel="stylesheet">
+<style>
+/* ---------- tokens ---------- */
+:root{
+  --paper:#fbfaf7;
+  --surface:#ffffff;
+  --surface-sunk:#f4f2ec;
+  --ink:#1b211f;
+  --ink-soft:#4a544f;
+  --ink-mute:#7d8781;
+  --rule:#e4e0d6;
+  --rule-soft:#eeebe3;
+  --accent:#17625a;
+  --accent-soft:#e2ece7;
+  --accent-ink:#0f4c45;
+  /* Research card palette — sage. Warm-sand alternative:
+     --card:#f5f2e9; --card-rule:#e6e0d1; --card-sunk:#ece7d8; --node:#fdfcf8; */
+  --card:#eff4f1;
+  --card-rule:#dbe6e0;
+  --card-sunk:#e4ece7;
+  --node:#fbfdfc;
+  --shadow:0 1px 2px rgba(27,33,31,.04), 0 8px 24px -16px rgba(27,33,31,.18);
+  --radius:10px;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --kai:"LXGW WenKai TC","Kaiti SC","STKaiti","KaiTi",楷体,"FangSong",仿宋,serif;
 }
-/* Color Scheme: Blue / Summer */
-:root {
-    /* --background-color: #f5fbfe; */
-    --background-color: #f5fbf7;
-    --highlight-color: #b6274e;
-    --main-color: #225573;
-    --link-color: #547b5b;
-    --link-color-hover: #292c1f;
-    --secondary-link-color: #6d8436;
-    --secondary-link-border-color: #7d99b1;
-    --secondary-content-background-color: #feffff;
-    --link-button-background-color: #fafdff;
-    /* a8826c 324d67 */
+:root[data-theme="dark"]{
+  --paper:#121513;
+  --surface:#191d1b;
+  --surface-sunk:#1f2422;
+  --ink:#e9e7e1;
+  --ink-soft:#b3b9b5;
+  --ink-mute:#868d89;
+  --rule:#2b312e;
+  --rule-soft:#232927;
+  --accent:#7cc0b1;
+  --accent-soft:#1c2a27;
+  --accent-ink:#9ad3c5;
+  --card:#1a1f1d;
+  --card-rule:#2d3330;
+  --card-sunk:#212724;
+  --node:#272d2a;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 28px -18px rgba(0,0,0,.7);
 }
 
-body{margin:0;padding:0;}
-a{color:var(--link-color)}
-a:hover{color:var(--link-color-hover);cursor:pointer}
-#background{position:fixed;top:0;overflow:hidden;height:0}
-#wave-canvas{display:block;position:relative;top:0;left:5%;width:55%;min-width:850px;height:150px;border:0}
-/*#main{z-index:2;margin:0 auto;position:absolute;padding-top:5%;width:100%;min-width:240px;text-align:center;background-color:rgb(254,250,246)}*/
-#main{margin:0 auto 15px;padding:45px 30px 15px;width:100%;min-width:240px;text-align:center;background-color:var(--background-color)}
-.highlight{color:var(--highlight-color);font-weight:600}
-.highlight:hover{color:var(--highlight-color);font-weight:600}
-
-.profile-pendant {display:none;bottom:-15px;right:-200px;position:absolute}
-@media (min-width: 768px) { .profile-pendant {display:block} }
-@media (max-width: 767px) { .profile-pendant {display:none} }
-
-.main-content{padding:0;text-align:center;cursor:default;text-align:center;}
-/*.main-content{background:rgba(238,238,238,0.95);padding:0;text-align:center;cursor:default;text-align:center;}*/
-/*.main-content{margin-left:6.5104167%;width:86.9791667%;}*/
-@media (min-width: 768px) {.main-content{width:66%;min-width:668px;margin:auto;}}
-@media (min-width: 1200px) {.main-content{width:66%;max-width:1080px;margin:auto;}}
-
-/* Avatar, Name, etc. */
-#main-content-container{margin:0 auto;padding:15px 0 0;max-width:1080px;}
-@media (min-width: 768px) { #main-content-container{padding:15px 0 0;} }
-#main-content-container .col-avatar{text-align:center;min-width:220px;}
-@media (min-width: 768px) { #main-content-container .col-avatar{text-align:center} }
-#main-content-container .col-avatar .avatar{z-index:100;width:200px;height:200px;border-radius:100%;box-shadow:0 0 0 0.3em #eee;opacity:1;}
-@media (min-width: 1200px) { #main-content-container .col-avatar .avatar{margin-bottom:-50px} }
-
-#main-content-container .col-info{height:100%;align-items:center;}
-#main-info-container{padding-top:15px}
-#main-info-container .col-name{text-align:center;margin-top:30px}
-@media (min-width: 768px) { #main-info-container .col-name{text-align:left;margin-top:0;}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
 }
-#main-info-container .col-name .text{text-align:left;margin-bottom:0.5rem;}
-#main-info-container .col-name .name{margin:0;color:var(--main-color);font-size:1.85em;font-family:"Source Sans Pro",Helvetica,sans-serif}
-#main-info-container .col-name .email{color:#666; font-size:14px}
-#main-info-container .col-link{text-align:center;margin:-5px 0 -25px;}
-#main-info-container .col-link ul {margin:0px auto auto;padding:0;list-style:none;text-align:center}
-#main-info-container .col-link li {display:inline-block;margin:auto;padding:0 10px;color:#ccc;line-height:10px}
-#main-info-container .col-link li a{width:45px;height:45px;color:#ccc;padding:0;font-size:45px;line-height:45px}
-#main-info-container .col-link li a:focus,
-#main-info-container .col-link li a:hover{text-decoration:none;cursor:hand}
-#main-info-container .col-link li a.border{border:1px solid #ccc;border-radius:100%;}
-#main-info-container .col-link li a.padding{padding:0px 0px;font-size:22px}
+img{max-width:100%;display:block}
+a{color:var(--accent);text-decoration:none;text-underline-offset:3px;transition:color .15s ease}
+a:hover{color:var(--accent-ink);text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
 
-/* Other */
-.content-container{width:100%;padding:0 30px}
-.main-news-container{margin:auto;padding: 0 0em;max-width:1080px;text-align:left;padding-top:30px;max-width:1080px;font-size:1rem;line-height:1.4}
-@media (min-width: 1200px) { .main-news-container{padding-top:20px;} }
-.main-news-container .subtitle{margin-top:0px;color:var(--main-color)}
-.main-news-container .news-list{margin-bottom:0rem}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding-left:30px;padding-right:30px}
 
-#news-more{margin-top:0rem}
-#news-more-button{margin-left:40px;margin-top:0.5rem;}
-
-section.overview ul,section.overview li,section.overview h3,section.overview h1,section.overview p{margin:0;padding:0}
-section.overview h1{font-weight:700}
-section.overview li{font-weight:400;list-style:none}
-.join,.up::after,.down::before{background-position:50% 50%}
-.up::after,.down::before{background-repeat:no-repeat;content:"";display:block;height:20px}
-.up::after{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3IiBoZWlnaHQ9IjQiIHZpZXdCb3g9IjAgMCA3IDQiPjxwYXRoIGZpbGw9IiM1NjZjN2YiIGQ9Ik0xIDRWM2gxVjJoM3YxaDF2MWgxVjJINlYxSDVWMEgydjFIMXYxSDB2MiIvPjwvc3ZnPg==)}
-.down::before{background-image:url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48IURPQ1RZUEUgc3ZnIFBVQkxJQyAiLS8vVzNDLy9EVEQgU1ZHIDEuMS8vRU4iICJodHRwOi8vd3d3LnczLm9yZy9HcmFwaGljcy9TVkcvMS4xL0RURC9zdmcxMS5kdGQiPjxzdmcgdmVyc2lvbj0iMS4xIiBpZD0iTGF5ZXJfMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeD0iMHB4IiB5PSIwcHgiIHdpZHRoPSI3cHgiIGhlaWdodD0iNHB4IiB2aWV3Qm94PSIwIDAgNyA0IiBlbmFibGUtYmFja2dyb3VuZD0ibmV3IDAgMCA3IDQiIHhtbDpzcGFjZT0icHJlc2VydmUiPjxwb2x5Z29uIGZpbGw9IiM1NjZjN2YiIHBvaW50cz0iNiwwIDYsMSA1LDEgNSwyIDIsMiAyLDEgMSwxIDEsMCAwLDAgMCwyIDEsMiAxLDMgMiwzIDIsNCA1LDQgNSwzIDYsMyA2LDIgNywyIDcsMCAiLz48L3N2Zz4=)}
-.join{background-repeat:repeat-y;background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxcHgiIGhlaWdodD0iMXB4IiB2aWV3Qm94PSIwIDAgMSAxIiBlbmFibGUtYmFja2dyb3VuZD0ibmV3IDAgMCAxIDEiIHhtbDpzcGFjZT0icHJlc2VydmUiPjxwYXRoIGZpbGw9IiM1NjZjN2YiIGQ9Ik0wLDBoMXYxSDBWMHoiLz48L3N2Zz4=)}
-.thin,.thick{background:#ffffff}
-.thin{border:1px solid var(--secondary-link-border-color);padding:.5em}
-.main{text-align:center}
-.main ul{display:block;width:150px;margin:1em auto 0}
-ul.row{width:100%;display:flex;align-items:flex-start}
-ul.row li.page{flex:1;margin:0 .5em;min-width:280px}
-ul.row li.page.stretch{align-self:stretch}
-ul.row li.page:first-child{margin-left:0}
-ul.row li.page:last-child{margin-right:0}
-ul.row li.page h3 + ul.content{margin-top:1.5em}
-ul.row li.page ul.content li{border-top:1px solid var(--secondary-link-border-color);padding:2px 5px}
-ul.row li.page ul.content li.level-2{padding:2px 12px}
-ul.row li.page ul.content li ul.section li{border-top:none;padding:0}
-ul.row li.page ul.content li ul.section li:before{content:"― "}
-section.overview{background:var(--secondary-content-background-color);transition:max-width 400ms ease-in-out;padding:20px;margin:auto;z-index:99}
-section.overview .thin h3{will-change:auto;transition:transform 400ms ease-in-out;transform-origin:0 50%}
-section.overview .thin b{display:block;padding:2px 5px}
-section.overview .thin ul.content{transition:opacity 200ms ease;opacity:1}
-@media (max-width: 1480px) { ul.row li.page{margin:0} }
-
-.toggle-overview {background:var(--background-color);display:block;text-align:center;padding:5px;color:var(--main-color);font-weight:500}
-.toggle-overview:hover {text-decoration:none}
-/* @media (max-width: 560px) {section.overview {display:none}} */
-.thick{border:3px solid var(--secondary-link-border-color);padding:.5em;font-size:1.25rem}
-.thick>b{color:var(--main-color)}
-.thick>p{font-size: 1rem}
-.thick>p>a, .think>p>a:hover {background:var(--link-button-background-color);display:block;text-align:center;padding:5px;color:var(--main-color);font-weight:500;text-decoration:none}
-
-#pub-container{margin:auto;padding: 0 0em;max-width:1080px;text-align:left;padding-top:30px;max-width:1080px}
-#pub-container .subtitle{color:var(--main-color);}
-#pub-container .subtitle a {font-size:18px; color: var(--secondary-link-color); font-weight:400}
-#pub-container .subtitle a.activated {color:#333333; font-weight:600}
-#pub-container .subtitle a.activated:focus,
-#pub-container .subtitle a.activated:hover {text-decoration:none;cursor:initial}
-
-#pub-container .subtitle-aux {font-size:1rem}
-#pub-container .subtitle-aux a.activated {color:#333333}
-#pub-container .subtitle-aux a.activated:focus,
-#pub-container .subtitle-aux a.activated:hover {text-decoration:none;cursor:initial}
-#pub-container .subtitle-aux .note{margin-left:1em;color:#999999;text-decoration:none;font-size:14px}
-
-#pub-card-container{}
-#pub-card-container>h5{margin-bottom: 5px 0}
-#pub-card-container .pub-card{width: 100%;padding-bottom:15px;font-size:1rem}
-#pub-card-container .pub-card .col-l{text-align:center;padding-top:10px}
-#pub-card-container .pub-card .col-r{padding-top:10px}
-@media (min-width: 768px) {
-  #pub-card-container .pub-card .col-l{flex:0 0 30%;max-width:30%}
-  #pub-card-container .pub-card .col-r{flex:0 0 70%;max-width:70%}
+/* ---------- header ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:saturate(140%) blur(12px);
+  border-bottom:1px solid transparent;transition:border-color .2s ease;
 }
-#pub-card-container .pub-card img{width:100%;margin:0 auto}
-#pub-card-container .pub-card-body{width:100%;background:transparent;padding-left:0px}
-#pub-card-container .pub-card .title{font-weight:600;font-size:1rem;margin-bottom:4px;line-height:1.4}
-#pub-card-container .pub-card .authors{font-weight:400;color:#666666;margin-bottom:4px;line-height:1.4}
-#pub-card-container .pub-card .authors a{color:#666666}
-#pub-card-container .pub-card .authors u{color:#333333;font-weight:600;text-decoration:none}
-#pub-card-container .pub-card .conference{color:#333333;font-weight:600}
-#pub-card-container .pub-card .note{display:block;color:#999999;text-decoration:none;font-size:14px}
-#pub-card-container .pub-card .info{margin-bottom:0;}
-#pub-card-container .row{margin:0}
-#pub-card-container .col-l,
-#pub-card-container .col-r{vertical-align:top;display:inline-block;margin:0;padding-left:0px}
+.topbar.is-stuck{border-bottom-color:var(--rule)}
+.topbar-inner{display:flex;align-items:center;gap:20px;height:58px}
+.brand{font-family:var(--serif);font-size:1.0625rem;font-weight:500;color:var(--ink);letter-spacing:.01em}
+.brand:hover{color:var(--ink);text-decoration:none}
+.nav{margin-left:auto;display:flex;align-items:center;gap:4px}
+.nav a{
+  font-size:.8125rem;color:var(--ink-mute);padding:6px 10px;border-radius:999px;
+  letter-spacing:.02em;
+}
+.nav a:hover{color:var(--ink);background:var(--surface-sunk);text-decoration:none}
+.nav a.active{color:var(--ink);background:var(--surface-sunk)}
+.theme-btn{
+  margin-left:6px;width:32px;height:32px;display:grid;place-items:center;
+  border:1px solid var(--rule);border-radius:999px;background:var(--surface);
+  color:var(--ink-soft);cursor:pointer;padding:0;transition:border-color .15s ease,color .15s ease;
+}
+.theme-btn:hover{border-color:var(--ink-mute);color:var(--ink)}
+.theme-btn svg{width:15px;height:15px}
+:root[data-theme="dark"] .icon-sun{display:none}
+:root:not([data-theme="dark"]) .icon-moon{display:none}
+@media(max-width:620px){.nav .nav-link{display:none}}
 
-/* #footer{padding:0 0 1.5em;margin-top:2rem;min-width:240px;background:#fff;font-size:14px;line-height:12px;text-align:left;background:#fef8f3} */
-#footer{padding:0 0 0.5em;margin-top:2rem;min-width:240px;background:#fff;font-size:14px;line-height:12px;text-align:left;}
-#footer{background:url(static/img/loong/loong-bottom-summer-repeat.png); background-size: 15px 15px; background-repeat: repeat;}
-#footer .container{max-width:540px;padding:0 45px;position:relative}
-#footer .row{align-items:center}
-#footer .comic{padding-right:15px;padding-top:15px;}
-#footer .copyright{flex-grow:1;margin:25px auto 5px;text-align:center;display:block;font-size:1rem;line-height:1.4;color:var(--main-color)}
-#footer .stat{width:60px;height:60px;overflow:hidden;margin:0 auto 5px;padding 0;}
-@media (min-width: 420px){ #footer .stat{display:block;width:60px;height:60px;overflow:hidden;margin:5px auto -25px;padding-right:15px;} }
-#footer a{color:#666666}
-#footer a:hover{color:#333333}
+/* ---------- hero ---------- */
+.hero{padding-top:56px;padding-bottom:44px}
+.hero-grid{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:center}
+.portrait{position:relative}
+.portrait img{
+  width:200px;height:200px;border-radius:50%;object-fit:cover;
+  box-shadow:0 0 0 1px var(--rule), 0 0 0 7px var(--surface), 0 14px 36px -22px rgba(27,33,31,.5);
+}
+.eyebrow{
+  font-size:.6875rem;text-transform:uppercase;letter-spacing:.16em;
+  color:var(--ink-mute);margin:0 0 10px;font-weight:500;
+}
+h1.name{
+  font-family:var(--serif);font-weight:500;font-size:clamp(2.1rem,5vw,2.75rem);
+  line-height:1.1;letter-spacing:-.015em;margin:0 0 4px;color:var(--ink);
+}
+h1.name .cn{font-family:var(--kai);font-size:.76em;font-weight:400;color:var(--ink-soft);margin-left:.34em;letter-spacing:.03em}
+.role{font-size:1rem;color:var(--ink-soft);margin:0 0 18px}
+.role .sep{color:var(--rule);margin:0 .5em}
+.bio{color:var(--ink-soft);margin:0 0 18px;max-width:72ch}
+.bio a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule)}
+.bio a:hover{text-decoration-color:var(--accent);color:var(--accent-ink)}
 
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px;padding:0;list-style:none}
+.chips a,.chips span{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:.8125rem;padding:6px 13px;border-radius:999px;
+  border:1px solid var(--rule);background:var(--surface);color:var(--ink-soft);
+  transition:border-color .15s ease,color .15s ease,transform .15s ease;
+}
+.chips a:hover{border-color:var(--accent);color:var(--accent-ink);text-decoration:none;transform:translateY(-1px)}
+.chips svg{width:13px;height:13px;flex:none;opacity:.75}
+.chips .mail{font-family:var(--mono);font-size:.75rem;letter-spacing:-.01em}
 
-/* Research highlights: complementary interactions across three research directions. */
-.research-highlights{margin-top:32px;line-height:1.6}
-.research-highlights .research-title{font-size:1.65rem;line-height:1.25;color:var(--main-color);margin:12px 0 16px;font-weight:600}
-.research-intro{margin-bottom:24px}
-.research-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.research-direction{min-width:0}
-.research-stage{display:block;text-transform:uppercase;letter-spacing:.09em;font-size:.72rem;color:#63746c;margin-bottom:6px}
-.research-direction h3{font-size:1.05rem;line-height:1.4;font-weight:600;margin:0 0 14px;color:var(--main-color)}
-.interaction-diagram{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:184px;padding:16px 8px;background:#f0f7f2;border-radius:6px;margin-bottom:15px}
-.interaction-node{background:#fff;border:1px solid #bdcec3;border-radius:5px;padding:8px 14px;width:190px;max-width:100%;box-sizing:border-box;text-align:center;color:#294b3a;font-weight:500;font-size:.9rem}
-.interaction-flow{display:flex;align-items:center;justify-content:center;gap:14px;font-size:.73rem;line-height:1.4;color:#52685b;text-align:center}
-.interaction-flow span{display:block}
-.interaction-flow .flow-arrow{font-size:1.3rem;line-height:1.1;color:var(--main-color)}
-.research-direction p{font-size:.92rem;margin-bottom:12px}
-.research-links{font-size:.85rem;line-height:1.8}
-.research-links a{display:inline-block;text-decoration:underline;text-underline-offset:3px}
-.research-related{margin:24px 0 0;padding-top:16px;border-top:1px solid #d7e1d9;font-size:.9rem;color:#53645b}
-.pub-card[id]{scroll-margin-top:24px}
-@media(max-width:767px){.research-grid{grid-template-columns:1fr;gap:24px}.research-direction{display:grid;grid-template-columns:minmax(110px,38%) 1fr;column-gap:18px;align-items:start}.research-direction h3{grid-column:1/-1}.interaction-diagram{grid-row:span 2;min-height:168px;margin:0}.interaction-node{min-width:0;width:100%;padding:8px 4px;font-size:.8rem}.interaction-flow{gap:8px;font-size:.68rem}.research-highlights .research-title{font-size:1.45rem}}
-@media(max-width:380px){.research-direction{column-gap:12px}.research-direction p{font-size:.87rem}}
+@media(max-width:700px){
+  .hero{padding-top:36px;padding-bottom:32px}
+  .hero-grid{grid-template-columns:1fr;gap:24px}
+  .portrait img{width:140px;height:140px}
+}
 
-.bold{font-weight:600}
+/* ---------- sections ---------- */
+section{padding-top:44px;padding-bottom:44px}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin:0 0 26px}
+.sec-head h2{
+  font-size:.6875rem;font-weight:600;text-transform:uppercase;letter-spacing:.16em;
+  color:var(--ink-mute);margin:0;white-space:nowrap;
+}
+.sec-head .rule{flex:1;height:1px;background:var(--rule)}
+
+/* ---------- news ---------- */
+.news{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.news li{display:grid;grid-template-columns:104px 1fr;gap:18px;padding:9px 0;border-bottom:1px solid var(--rule-soft)}
+.news li:last-child{border-bottom:none}
+.news time{font-family:var(--mono);font-size:.8125rem;color:var(--ink-mute);padding-top:3px;letter-spacing:-.02em}
+.news p{margin:0;color:var(--ink-soft)}
+.news b{color:var(--ink);font-weight:600}
+@media(max-width:520px){
+  .news li{grid-template-columns:1fr;gap:2px}
+  .news time{padding-top:0}
+}
+
+/* ---------- research ---------- */
+.research-intro{margin:0 0 28px;color:var(--ink-soft)}
+.research-intro b{color:var(--ink);font-weight:600}
+.r-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.r-card{
+  background:var(--card);border:1px solid var(--card-rule);border-radius:var(--radius);
+  padding:20px 20px 18px;display:flex;flex-direction:column;
+  transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+.r-card:hover{border-color:var(--ink-mute);box-shadow:var(--shadow);transform:translateY(-2px)}
+.r-stage{
+  display:inline-block;font-size:.625rem;text-transform:uppercase;letter-spacing:.14em;
+  color:var(--accent-ink);background:var(--accent-soft);padding:3px 8px;border-radius:999px;
+  font-weight:600;margin-bottom:11px;align-self:flex-start;
+}
+.r-card h3{font-family:var(--serif);font-size:1.1875rem;font-weight:500;line-height:1.25;margin:0 0 14px;color:var(--ink)}
+.r-card p{font-size:.9375rem;color:var(--ink-soft);margin:0 0 14px;flex:1}
+.diagram{background:var(--card-sunk);border-radius:8px;padding:10px 6px;margin:0 0 15px}
+.diagram svg{width:100%;height:auto;display:block}
+.dg-box{fill:var(--node);stroke:var(--card-rule);stroke-width:1}
+.dg-text{fill:var(--ink);font-family:var(--sans);font-size:11.5px;font-weight:500}
+.dg-label{fill:var(--ink-mute);font-family:var(--sans);font-size:9.5px}
+.dg-line{stroke:var(--ink-mute);stroke-width:1.1;fill:none}
+.dg-head{fill:var(--ink-mute)}
+.r-links{font-size:.875rem;display:flex;flex-wrap:wrap;gap:6px 0;align-items:center;color:var(--rule)}
+.r-links a{padding:0 2px}
+.r-links .dot{color:var(--ink-mute);opacity:.5;margin:0 7px}
+.r-note{
+  margin:26px 0 0;padding-top:18px;border-top:1px solid var(--rule);
+  font-size:.875rem;color:var(--ink-soft);
+}
+.r-note .k{color:var(--ink-mute);text-transform:uppercase;letter-spacing:.12em;font-size:.6875rem;font-weight:600;margin-right:8px}
+.collab{margin:22px 0 0;font-size:.9375rem;color:var(--ink-soft)}
+@media(max-width:760px){.r-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.r-grid{grid-template-columns:1fr}}
+
+/* ---------- publications ---------- */
+.pub-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:0 0 10px}
+.segmented{display:inline-flex;background:var(--surface-sunk);border-radius:999px;padding:3px;gap:2px}
+.segmented button{
+  font:inherit;font-size:.8125rem;border:none;background:none;color:var(--ink-mute);
+  padding:6px 14px;border-radius:999px;cursor:pointer;transition:color .15s ease,background .15s ease;
+}
+.segmented button:hover{color:var(--ink)}
+.segmented button[aria-pressed="true"]{background:var(--surface);color:var(--ink);font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.topic-filter{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:.8125rem}
+.topic-filter a{
+  padding:4px 11px;border-radius:999px;border:1px solid var(--rule);color:var(--ink-soft);
+}
+.topic-filter a:hover{border-color:var(--accent);color:var(--accent-ink);text-decoration:none}
+.topic-filter a.active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.legend{font-size:.8125rem;color:var(--ink-mute);margin:0 0 26px}
+
+.pub-list{display:grid;gap:4px}
+.group-head{
+  font-family:var(--serif);font-size:1.25rem;font-weight:500;color:var(--ink);
+  margin:26px 0 8px;padding-bottom:7px;border-bottom:1px solid var(--rule);
+}
+.group-head:first-child{margin-top:4px}
+.pub{
+  display:grid;grid-template-columns:250px 1fr;gap:26px;align-items:start;
+  padding:16px;margin:0 -16px;border-radius:var(--radius);
+  border:1px solid transparent;transition:border-color .2s ease,background .2s ease;
+}
+.pub:hover{border-color:var(--rule);background:var(--surface)}
+.pub:target,.pub.flash{border-color:var(--accent);background:var(--accent-soft)}
+.pub[id]{scroll-margin-top:84px}
+/* Most figures are authored on a solid white ground. `multiply` makes that white
+   dissolve into whatever is behind it, so no hard white rectangles — and the few
+   transparent-background figures (XDFT, LongSpec) still need a light plate in
+   dark mode or their black strokes vanish. */
+.thumb{
+  background:transparent;border-radius:7px;
+  display:flex;justify-content:center;align-items:flex-start;
+  width:fit-content;max-width:100%;margin-inline:auto; /* hugs the figure; narrow logos stay centred in the column */
+}
+/* No fixed aspect box: the figure keeps its own proportions and is only bounded —
+   by the column width, and by a pixel max-height so a portrait figure can't tower
+   over its entry. A percentage max-height does NOT clamp here, which silently
+   cropped every figure narrower than the box. */
+.thumb img{max-width:100%;max-height:180px;width:auto;height:auto;border-radius:4px;mix-blend-mode:multiply}
+/* a logo/cover rather than a results figure — don't blow it up to column width */
+.thumb--icon img{max-height:104px}
+:root[data-theme="dark"] .thumb{background:#e4e0d7;padding:7px}
+.pub h3{
+  font-family:var(--serif);font-size:1.1875rem;font-weight:500;line-height:1.32;
+  margin:0 0 7px;color:var(--ink);letter-spacing:-.005em;
+}
+.authors{font-size:.9375rem;color:var(--ink-mute);line-height:1.6;margin:0 0 10px}
+.authors a{color:var(--ink-mute);text-decoration:none}
+.authors a:hover{color:var(--accent-ink);text-decoration:underline}
+.authors u{color:var(--ink);font-weight:600;text-decoration:none}
+.authors sup{font-size:.72em}
+.meta{margin:0;font-size:.9375rem;display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;line-height:1.5}
+.meta + .meta{margin-top:6px}
+.venue{
+  display:inline-block;font-size:.8125rem;font-weight:600;color:var(--ink);
+  background:var(--surface-sunk);border:1px solid var(--rule);
+  padding:2px 9px;border-radius:5px;margin-right:10px;
+}
+a.venue:hover{border-color:var(--accent);color:var(--accent-ink);text-decoration:none}
+.meta .lk{color:var(--ink-soft);padding:0 1px}
+.meta .lk:hover{color:var(--accent-ink)}
+.meta .bar{color:var(--rule);margin:0 7px}
+.aside{font-size:.875rem;color:var(--ink-mute);margin:7px 0 0;font-style:italic}
+@media(max-width:700px){
+  .pub{grid-template-columns:1fr;gap:14px;padding:14px;margin:0 -14px}
+  .thumb img{max-height:200px}
+}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--rule);margin-top:40px;padding:28px 0 40px}
+.foot-inner{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:.8125rem;color:var(--ink-mute)}
+.foot-inner a{color:var(--ink-soft)}
+.to-top{display:inline-flex;align-items:center;gap:6px}
 .hide{display:none}
-    </style>
+</style>
 </head>
-
 <body>
 
-<!--img src="static/img/hal-gatewood.jpg" id="background" class="" /-->
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top">Penghui&nbsp;Yang</a>
+    <nav class="nav" aria-label="Sections">
+      <a class="nav-link" href="#news">News</a>
+      <a class="nav-link" href="#research">Research</a>
+      <a class="nav-link" href="#publications">Publications</a>
+      <a class="nav-link" href="Penghui_Yang_CV.pdf" target="_blank" rel="noopener">CV</a>
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
 
-<div id="main">
-    <!--canvas id="wave-canvas"></canvas-->
+<main id="top">
 
-    <div class="main-content">
-        <div id="main-content-container" class="container">
-            <div class="row">
-                <div class="col-sm-12 col-md-3 col-avatar">
-                    <img src="static/img/avatar.jpg?v=35fee66a5b" class="avatar" alt="Penghui Yang" width="200" height="200" />
-                </div>
-                <div class="col-sm-12 col-md-8">
-                    <div id="main-info-container">
-                        <!--div class="profile-pendant" style="bottom:-100px;right:-200px;position:absolute"><img src="static/img/rabbit.png" width=200px; height="200px" /></div-->
-                        <div class="col-name">
-                            <h1 class="name"><span>Penghui Yang 杨鹏辉</span></h1>
-                            <p class="email">
-                                Email: phyang [dot] cs [at] gmail [dot] com
-                            </p>
-                            <p class="text">
-                                Penghui Yang is currently a PhD candidate at the College of Computing and Data Science, Nanyang Technological University, supervised by <a target="_blank" href="https://personal.ntu.edu.sg/boan/">Prof. Bo An</a>.
-                                He received his B.Sc. degree in Computer Science from Nanjing University of Aeronautics and Astronautics in 2023, advised by <a target="_blank" href="http://parnec.nuaa.edu.cn/huangsj/">Prof. Sheng-Jun Huang</a>.
-                                Previously, he collaborated closely with <a target="_blank" href="https://xiemk.github.io/">Dr. Ming-Kun Xie</a> and <a target="_blank" href="https://lfeng1995.github.io/">Prof. Lei Feng</a>. He also spent a cherished year and a half at <a target="_blank" href="https://github.com/sail-sg">Sea AI Lab</a>, working under the mentorship of <a target="_blank" href="https://scholar.google.com/citations?user=4gFE1iYAAAAJ">Dr. Cunxiao Du</a>.
-                            </p>
-                            <p class="text">
-                                <a target="_blank" href="https://scholar.google.com/citations?user=OuxqnTAAAAAJ">Google Scholar</a> |
-                                <a target="_blank" href="https://dblp.org/pid/245/5714-1.html">DBLP</a> |
-                                <a target="_blank" href="https://www.semanticscholar.org/author/Penghui-Yang/6112935">Semantic Scholar</a> |
-                                <a target="_blank" href="Penghui_Yang_CV.pdf">CV</a>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  <!-- ===== hero ===== -->
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div class="portrait">
+        <img src="static/img/avatar.jpg?v=35fee66a5b" alt="Penghui Yang" width="200" height="200">
+      </div>
+      <div>
+        <p class="eyebrow">PhD Candidate · Nanyang Technological University</p>
+        <h1 class="name">Penghui Yang<span class="cn">杨鹏辉</span></h1>
+        <p class="role">College of Computing and Data Science<span class="sep">·</span>Singapore</p>
+
+        <p class="bio">
+          I am a PhD candidate at the College of Computing and Data Science, Nanyang Technological University,
+          supervised by <a target="_blank" rel="noopener" href="https://personal.ntu.edu.sg/boan/">Prof. Bo An</a>.
+          I received my B.Sc. in Computer Science from Nanjing University of Aeronautics and Astronautics in 2023,
+          advised by <a target="_blank" rel="noopener" href="http://parnec.nuaa.edu.cn/huangsj/">Prof. Sheng-Jun Huang</a>.
+          Previously I collaborated closely with <a target="_blank" rel="noopener" href="https://xiemk.github.io/">Dr. Ming-Kun Xie</a>
+          and <a target="_blank" rel="noopener" href="https://lfeng1995.github.io/">Prof. Lei Feng</a>. I also spent a cherished
+          year and a half at <a target="_blank" rel="noopener" href="https://github.com/sail-sg">Sea AI Lab</a>, under the mentorship of
+          <a target="_blank" rel="noopener" href="https://scholar.google.com/citations?user=4gFE1iYAAAAJ">Dr. Cunxiao Du</a>.
+        </p>
+
+        <ul class="chips">
+          <li><span class="mail" title="Email">phyang [dot] cs [at] gmail [dot] com</span></li>
+          <li><a target="_blank" rel="noopener" href="https://scholar.google.com/citations?user=OuxqnTAAAAAJ">Google Scholar</a></li>
+          <li><a target="_blank" rel="noopener" href="https://dblp.org/pid/245/5714-1.html">DBLP</a></li>
+          <li><a target="_blank" rel="noopener" href="https://www.semanticscholar.org/author/Penghui-Yang/6112935">Semantic Scholar</a></li>
+          <li><a target="_blank" rel="noopener" href="Penghui_Yang_CV.pdf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+            CV</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== news ===== -->
+  <section id="news" class="wrap">
+    <div class="sec-head"><h2>News</h2><span class="rule"></span></div>
+    <ul class="news">
+      <li><time>Nov 2026</time><p><b>AutoDFT</b> was accepted by KDD&nbsp;'27.</p></li>
+      <li><time>Apr 2026</time><p><b>LongSpec</b> was accepted by ACL&nbsp;'26 as an Oral presentation.</p></li>
+      <li><time>May 2025</time><p><b>DHKD</b> was accepted by KDD&nbsp;'25 as an Oral presentation.</p></li>
+      <li><time>Jul 2023</time><p><b>MLKD</b> was accepted by ICCV&nbsp;'23.</p></li>
+    </ul>
+  </section>
+
+  <!-- ===== research ===== -->
+  <section id="research" class="wrap">
+    <div class="sec-head"><h2>Research</h2><span class="rule"></span></div>
+    <p class="research-intro">
+      My research focuses on <b>knowledge distillation</b>, <b>speculative decoding</b>, and <b>AI for Science</b>
+      through <b>software-in-the-loop</b> systems. Across these areas, I study how paired interactions between
+      complementary models and computational tools make learning, inference, and scientific discovery more efficient.
+    </p>
+
+    <div class="r-grid">
+      <article class="r-card">
+        <span class="r-stage">Learning</span>
+        <h3>Knowledge Distillation</h3>
+        <div class="diagram" role="img" aria-label="A teacher transfers structured supervision to a compact student.">
+          <svg viewBox="0 0 240 142" aria-hidden="true">
+            <rect class="dg-box" x="24" y="8" width="192" height="34" rx="7"/>
+            <text class="dg-text" x="120" y="30" text-anchor="middle">Teacher</text>
+            <path class="dg-line" d="M120 48 V62"/>
+            <path class="dg-line" d="M120 84 V96"/>
+            <polygon class="dg-head" points="120,102 116,94 124,94"/>
+            <text class="dg-label" x="120" y="76" text-anchor="middle">structured supervision</text>
+            <rect class="dg-box" x="24" y="106" width="192" height="30" rx="7"/>
+            <text class="dg-text" x="120" y="126" text-anchor="middle">Student</text>
+          </svg>
         </div>
-    </div>
-</div>
+        <p>Design supervision that transfers useful knowledge to compact models, improving capability under deployment constraints.</p>
+        <div class="r-links"><a href="#pub-mlkd" data-publication-link>MLKD</a><span class="dot">·</span><a href="#pub-dhkd" data-publication-link>DHKD</a></div>
+      </article>
 
-<div class="main-content">
-    <div class="content-container">
-        <div class="main-news-container">
-            <h5 class="subtitle">News</h5>
-            <ul class="news-list">
-                <li><p>[Nov 2026] AutoDFT was accepted by KDD'27.</p></li>
-                <li><p>[Apr 2026] LongSpec was accepted by ACL'26 Oral. </p></li>
-                <li><p>[May 2025] DHKD was accepted by KDD'25 Oral. </p></li>
-                <li><p>[Jul 2023] MLKD was accepted by ICCV'23. </p></li>
-            </ul>
-
-            <section class="research-highlights" aria-labelledby="research-heading">
-                <h5 class="subtitle" id="research-heading">Research Highlights</h5>
-                <p class="research-intro">My research focuses on <b>knowledge distillation</b>, <b>speculative decoding</b>, and <b>AI for Science</b> through <b>software-in-the-loop</b> systems. Across these areas, I study how paired interactions between complementary models and computational tools make learning, inference, and scientific discovery more efficient.</p>
-                <div class="research-grid">
-                    <article class="research-direction">
-                        <h3><span class="research-stage">Learning</span>Knowledge Distillation</h3>
-                        <div class="interaction-diagram" role="img" aria-label="A teacher transfers structured supervision to a compact student.">
-                            <div class="interaction-node">Teacher</div>
-                            <div class="interaction-flow"><span>structured supervision<span class="flow-arrow">↓</span></span></div>
-                            <div class="interaction-node">Student</div>
-                        </div>
-                        <p>Design supervision that transfers useful knowledge to compact models, improving capability under deployment constraints.</p>
-                        <div class="research-links"><a href="#pub-2023-1" data-publication-link>MLKD</a> · <a href="#pub-dhkd" data-publication-link>DHKD</a></div>
-                    </article>
-                    <article class="research-direction">
-                        <h3><span class="research-stage">Inference</span>Speculative Decoding</h3>
-                        <div class="interaction-diagram" role="img" aria-label="A draft model proposes tokens and a target model verifies them for lossless acceleration.">
-                            <div class="interaction-node">Draft model</div>
-                            <div class="interaction-flow"><span>propose<span class="flow-arrow">↓</span></span><span>verify<span class="flow-arrow">↑</span></span></div>
-                            <div class="interaction-node">Target model</div>
-                        </div>
-                        <p>Combine inexpensive proposals with target verification to accelerate generation without changing the target distribution.</p>
-                        <div class="research-links"><a href="#pub-longspec" data-publication-link>LongSpec</a> · <a href="#pub-sailor2" data-publication-link>Sailor2</a></div>
-                    </article>
-                    <article class="research-direction">
-                        <h3><span class="research-stage">Software-in-the-Loop</span>AI for Science</h3>
-                        <div class="interaction-diagram" role="img" aria-label="A neural agent proposes calculations and scientific software returns feedback for revision.">
-                            <div class="interaction-node">Neural agent</div>
-                            <div class="interaction-flow"><span>propose<span class="flow-arrow">↓</span></span><span>feedback<span class="flow-arrow">↑</span></span></div>
-                            <div class="interaction-node">Scientific software</div>
-                        </div>
-                        <p>Close the loop between neural reasoning and physics-based computation to refine designs, recover calculations, and investigate mechanisms.</p>
-                        <div class="research-links"><a href="#pub-automat" data-publication-link>AutoMAT</a> · <a href="#pub-autodft" data-publication-link>AutoDFT</a> · <a href="#pub-xdft" data-publication-link>XDFT</a></div>
-                    </article>
-                </div>
-                <p class="research-related">Related: <a href="#pub-hybrid" data-publication-link>Understanding paired reasoning modes</a> — studying how thinking and non-thinking modes coexist within a single model.</p>
-                <p style="margin-top:16px">If you are interested in collaboration, feel free to get in touch with me.</p>
-            </section>
+      <article class="r-card">
+        <span class="r-stage">Inference</span>
+        <h3>Speculative Decoding</h3>
+        <div class="diagram" role="img" aria-label="A draft model proposes tokens and a target model verifies them for lossless acceleration.">
+          <svg viewBox="0 0 240 142" aria-hidden="true">
+            <rect class="dg-box" x="24" y="8" width="192" height="34" rx="7"/>
+            <text class="dg-text" x="120" y="30" text-anchor="middle">Draft model</text>
+            <path class="dg-line" d="M82 48 V62"/>
+            <path class="dg-line" d="M82 84 V96"/>
+            <polygon class="dg-head" points="82,102 78,94 86,94"/>
+            <text class="dg-label" x="82" y="76" text-anchor="middle">propose</text>
+            <path class="dg-line" d="M158 96 V82"/>
+            <path class="dg-line" d="M158 60 V48"/>
+            <polygon class="dg-head" points="158,42 154,50 162,50"/>
+            <text class="dg-label" x="158" y="76" text-anchor="middle">verify</text>
+            <rect class="dg-box" x="24" y="106" width="192" height="30" rx="7"/>
+            <text class="dg-text" x="120" y="126" text-anchor="middle">Target model</text>
+          </svg>
         </div>
-    </div>
+        <p>Combine inexpensive proposals with target verification to accelerate generation without changing the target distribution.</p>
+        <div class="r-links"><a href="#pub-longspec" data-publication-link>LongSpec</a><span class="dot">·</span><a href="#pub-sailor2" data-publication-link>Sailor2</a></div>
+      </article>
 
-    <div class="content-container">
-        <div id="pub-container">
-            <h5 class="subtitle">Publications
-            (
-                <a id="publication-by-selected" href="javascript:;", onClick="publicationBySelected();">show selected</a> /
-                <a id="publication-by-date" href="javascript:;", onClick="publicationByDate();">show all by date</a> /
-                <a id="publication-by-topic" href="javascript:;", onClick="publicationByTopic();">show all by topic</a>
-            )
-            </h5>
-            <p class="subtitle-aux"><span class="bold">Topics:</span>
-                <a href="#topic-efficientml" onClick="return publicationByTopicSpecific(this)" data-topic="efficientml">Efficient ML</a> /
-                <a href="#topic-ai4science" onClick="return publicationByTopicSpecific(this)" data-topic="ai4science">AI for Science</a> /
-                <a href="#topic-others" onClick="return publicationByTopicSpecific(this)" data-topic="others">Others</a>
-                <br />
-                <span class="note">*: co-first author, †: corresponding author</span>
-            </p>
-            <div id="pub-card-container" class="activated hide">
-                <div class="pub-card" data-topic="ai4science" data-year="2027" data-selected="true" id="pub-autodft">
-                    <div class="row">
-                        <div class="col-l col-xs-12 col-lg-3">
-                            <img src="projects/ai4science/AutoDFT/autodft.png" style="width: 100%"/>
-                        </div>
-                        <div class="col-r col-xs-12 col-lg-9">
-                            <div class="pub-card-body">
-                                <h5 class="title">AutoDFT: A Closed-Loop Multi-Agent Framework for Autonomous DFT Calculations</h5>
-                                <h6 class="authors">
-                                    <u>Penghui Yang</u><sup>*</sup>,
-                                    <a>Zhonghan Zhang</a><sup>*</sup>,
-                                    <a target="_blank" href="https://liyue2341.github.io/">Yue Li</a><sup>*</sup>,
-                                    <a target="_blank" href="https://rainwangphy.github.io/">Xinrun Wang</a><sup>†</sup>,
-                                    <a target="_blank" href="https://ycdeng-ntu.github.io/">Yanchen Deng</a>,
-                                    <a target="_blank" href="https://scholar.google.com/citations?user=IBsjUmsAAAAJ">Yuhao Lu</a>,
-                                    <a target="_blank" href="https://bjtang-001.github.io/">Bijun Tang</a><sup>†</sup>,
-                                    <a target="_blank" href="https://www3.ntu.edu.sg/home/z.liu/index.html">Zheng Liu</a>,
-                                    <a target="_blank" href="https://personal.ntu.edu.sg/boan/">Bo An</a><sup>†</sup>
-                                </h6>
-                                <p class="info">
-                                    <a target="_blank" href="https://kdd2027.kdd.org/" class="conference">KDD 2027</a>
-                                    <a target="_blank" href="https://arxiv.org/abs/2605.26179">arXiv</a> | <a target="_blank" href="https://arxiv.org/pdf/2605.26179">PDF</a> |
-                                    <a target="_blank" href="https://github.com/penghui-yang/AutoDFT">Code</a>
-                                </p>
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pub-card" data-topic="ai4science" data-year="2026" data-selected="false" id="pub-xdft">
-                    <div class="row">
-                        <div class="col-l col-xs-12 col-lg-3">
-                            <img src="projects/ai4science/XDFT/xdft.png" alt="XDFT: experiment-simulation mismatch, executable hypotheses, and evidence-guided refinement" loading="lazy" />
-                        </div>
-                        <div class="col-r col-xs-12 col-lg-9">
-                            <div class="pub-card-body">
-                                <h5 class="title">Discovering Physical Mechanisms from Experiment-Simulation Mismatches</h5>
-                                <h6 class="authors">
-                                    <a target="_blank" href="https://liyue2341.github.io/">Yue Li</a>,
-                                    <u>Penghui Yang</u>,
-                                    <a>Yushan Xiao</a>,
-                                    <a>Zhonghan Zhang</a>,
-                                    <a target="_blank" href="https://jianguo99.github.io/">Jianguo Huang</a>,
-                                    <a target="_blank" href="https://scholar.google.com/citations?user=IBsjUmsAAAAJ">Yuhao Lu</a>,
-                                    <a target="_blank" href="https://dr.ntu.edu.sg/entities/person/Guan-Cuntai">Cuntai Guan</a>,
-                                    <a target="_blank" href="https://personal.ntu.edu.sg/boan/">Bo An</a>,
-                                    <a target="_blank" href="https://bjtang-001.github.io/">Bijun Tang</a>,
-                                    <a target="_blank" href="https://www3.ntu.edu.sg/home/z.liu/index.html">Zheng Liu</a>
-                                </h6>
-                                <p class="info"><span class="conference">arXiv 2026</span> <a target="_blank" href="https://arxiv.org/abs/2604.26703">arXiv</a> | <a target="_blank" href="https://arxiv.org/pdf/2604.26703">PDF</a></p>
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pub-card" data-topic="others" data-year="2026" data-selected="false">
-                    <div class="row">
-                        <div class="col-l col-xs-12 col-lg-3">
-                            <img src="projects/others/FedDCA/FedDCA.png" style="width: 100%"/>
-                        </div>
-                        <div class="col-r col-xs-12 col-lg-9">
-                            <div class="pub-card-body">
-                                <h5 class="title">FedDCA: Robust Federated Learning via Fine-Grained Channel Anomaly Detection and Consensus-Constrained Aggregation</h5>
-                                <h6 class="authors">
-                                    <a target="_blank" href="https://dblp.org/pid/223/9660.html">Binbin Ding</a>,
-                                    <u>Penghui Yang</u>,
-                                    <a>Shuxian Xiong</a>,
-                                    <a target="_blank" href="https://peipeng98.github.io/">Pei Peng</a>,
-                                    <a>Zeqing Ge</a>,
-                                    <a target="_blank" href="http://parnec.nuaa.edu.cn/huangsj/">Sheng-Jun Huang</a><sup>†</sup>
-                                </h6>
-                                <p class="info">
-                                    <a target="_blank" href="https://journal.hep.com.cn/fcs/EN/10.1007/s11704-026-60188-7" class="conference">Frontiers of Computer Science 2026</a>
-                                    <a target="_blank" href="https://journal.hep.com.cn/fcs/EN/PDF/10.1007/s11704-026-60188-7">PDF</a>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pub-card" data-topic="ai4science" data-year="2026" data-selected="false">
-                    <div class="row">
-                        <div class="col-l col-xs-12 col-lg-3">
-                            <img src="projects/ai4science/MATAI/matai_platform.png" style="width: 100%"/>
-                        </div>
-                        <div class="col-r col-xs-12 col-lg-9">
-                            <div class="pub-card-body">
-                                <h5 class="title">MATAI: A Unified Interactive Platform for AI-Driven Alloy Discovery</h5>
-                                <h6 class="authors">
-                                    <a target="_blank" href="https://scholar.google.com/citations?user=3bar1jIAAAAJ">Yixuan Li</a><sup>*</sup>,
-                                    <a target="_blank" href="https://ycdeng-ntu.github.io/">Yanchen Deng</a><sup>*</sup>,
-                                    <a>Chendong Zhao</a><sup>*</sup>,
-                                    <u>Penghui Yang</u>,
-                                    <a target="_blank" href="https://jianguo99.github.io/">Jianguo Huang</a>,
-                                    <a target="_blank" href="https://scholar.google.com/citations?user=IBsjUmsAAAAJ">Yuhao Lu</a>,
-                                    <a>Yushan Xiao</a>,
-                                    <a target="_blank" href="https://scholar.google.com/citations?user=So-3G1IAAAAJ&hl">Xuyu Dong</a>,
-                                    <a>Zhonghan Zhang</a>,
-                                    <a target="_blank" href="https://dr.ntu.edu.sg/entities/person/Guan-Cuntai">Cuntai Guan</a>,
-                                    <a target="_blank" href="https://bjtang-001.github.io/">Bijun Tang</a><sup>†</sup>,
-                                    <a target="_blank" href="https://rainwangphy.github.io/">Xinrun Wang</a><sup>†</sup>,
-                                    <a target="_blank" href="https://www3.ntu.edu.sg/home/z.liu/index.html">Zheng Liu</a><sup>†</sup>,
-                                    <a target="_blank" href="https://personal.ntu.edu.sg/boan/">Bo An</a><sup>†</sup>
-                                </h6>
-                                <p class="info">
-                                    <a target="_blank" href="https://openreview.net/forum?id=XW3R3PLtx8" class="conference">AI for Science Workshop @ ICML 2026</a>
-                                    <a target="_blank" href="https://openreview.net/pdf?id=XW3R3PLtx8">PDF</a>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pub-card" data-topic="others" data-year="2026" data-selected="false">
-                    <div class="row">
-                        <div class="col-l col-xs-12 col-lg-3">
-                            <img src="projects/sigbovik/sigbovik.jpg" style="width: 40%"/>
-                        </div>
-                        <div class="col-r col-xs-12 col-lg-9">
-                            <div class="pub-card-body">
-                                <h5 class="title">D<sup>3</sup>AS: Dynamic Deadline-Driven Architecture Search for Chronologically Challenged Researchers</h5>
-                                <h6 class="authors">
-                                    <u>Penghui Yang</u>
-                                </h6>
-                                <p class="info">
-                                    <a target="_blank" href="https://sigbovik.org/" class="conference">SIGBOVIK 2026</a>
-                                    <a target="_blank" href="https://phyang.top/projects/sigbovik/SIGBOVIK_26.pdf">PDF</a> in
-                                    <a target="_blank" href="https://sigbovik.org/2026/proceedings.pdf">Proceedings (Page 926~928)</a><br>
-                                    My first (and not last) attempt at rigorous nonsense.<br>
-                                    Substantially worse than useless, but funnier.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pub-card" data-topic="efficientml" data-year="2026" data-selected="true" id="pub-longspec">
-                    <div class="row">
-                        <div class="col-l col-xs-12 col-lg-3">
-                            <img src="projects/efficientml/long-spec/long-spec.png" style="width: 100%"/>
-                        </div>
-                        <div class="col-r col-xs-12 col-lg-9">
-                            <div class="pub-card-body">
-                                <h5 class="title">LongSpec: Long-Context Lossless Speculative Decoding with Efficient Drafting and Verification</h5>
-                                <h6 class="authors">
-                                    <u>Penghui Yang</u><sup>*†</sup>,
-                                    <a target="_blank" href="https://scholar.google.com/citations?user=4gFE1iYAAAAJ">Cunxiao Du</a><sup>*†</sup>,
-                                    <a target="_blank" href="https://scholar.google.com/citations?user=qLpVG2IAAAAJ">Fengzhuo Zhang</a><sup>†</sup>,
-                                    <a target="_blank" href="https://charles-haonan-wang.me/">Haonan Wang</a>,
-                                    <a target="_blank" href="https://p2333.github.io/">Tianyu Pang</a>,
-                                    <a target="_blank" href="https://duchao0726.github.io/">Chao Du</a>,
-                                    <a target="_blank" href="https://personal.ntu.edu.sg/boan/">Bo An</a>
-                                </h6>
-                                <p class="info">
-                                    <a target="_blank" href="https://aclanthology.org/2026.acl-long.83/" class="conference">ACL 2026 Oral</a>
-                                    <a target="_blank" href="https://arxiv.org/abs/2502.17421">arXiv</a> | <a target="_blank" href="https://arxiv.org/pdf/2502.17421">PDF</a> |
-                                    <a target="_blank" href="https://sail-sg.github.io/LongSpec">Project Page</a> |
-                                    <a target="_blank" href="https://github.com/sail-sg/LongSpec">Code</a>
-                                </p>
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pub-card" data-topic="ai4science" data-year="2026" data-selected="false">
-                    <div class="row">
-                        <div class="col-l col-xs-12 col-lg-3">
-                            <img src="projects/ai4science/MatSeek/matseek.png" style="width: 100%"/>
-                        </div>
-                        <div class="col-r col-xs-12 col-lg-9">
-                            <div class="pub-card-body">
-                                <h5 class="title">MatSeek: An Automated Knowledge-Driven Framework for Materials Research</h5>
-                                <h6 class="authors">
-                                    <a target="_blank" href="https://jianguo99.github.io/">Jianguo Huang</a><sup>*</sup>,
-                                    <a target="_blank" href="https://scholar.google.com/citations?user=So-3G1IAAAAJ">Xuyu Dong</a><sup>*</sup>,
-                                    <a target="_blank" href="https://scholar.google.com/citations?user=IBsjUmsAAAAJ">Yuhao Lu</a>,
-                                    <a target="_blank" href="https://ycdeng-ntu.github.io/">Yanchen Deng</a>,
-                                    <a>Chendong Zhao</a>,
-                                    <u>Penghui Yang</u>,
-                                    <a>Zhonghan Zhang</a>,
-                                    <a target="_blank" href="https://scholar.google.com/citations?user=3bar1jIAAAAJ">Yixuan Li</a>,
-                                    <a>Yushan Xiao</a>,
-                                    <a target="_blank" href="https://dr.ntu.edu.sg/entities/person/Guan-Cuntai">Cuntai Guan</a><sup>†</sup>,
-                                    <a target="_blank" href="https://bjtang-001.github.io/">Bijun Tang</a><sup>†</sup>,
-                                    <a target="_blank" href="https://rainwangphy.github.io/">Xinrun Wang</a><sup>†</sup>,
-                                    <a target="_blank" href="https://www3.ntu.edu.sg/home/z.liu/index.html">Zheng Liu</a><sup>†</sup>,
-                                    <a target="_blank" href="https://personal.ntu.edu.sg/boan/">Bo An</a><sup>†</sup>
-                                </h6>
-                                <p class="info">
-                                    <a target="_blank" href="https://openreview.net/forum?id=Tc2vIWAfy4" class="conference">AI for Accelerated Materials Discovery Workshop @ ICLR 2026</a>
-                                    <a target="_blank" href="https://openreview.net/pdf?id=Tc2vIWAfy4">PDF</a>
-                                </p>
-                                <p class="info">
-                                    <a target="_blank" href="https://openreview.net/forum?id=xcHyAzQLSU" class="conference">AI4X - Accelerate Conference 2026</a>
-                                    <a target="_blank" href="https://openreview.net/pdf?id=xcHyAzQLSU">PDF</a>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pub-card" data-topic="efficientml" data-year="2026" data-selected="false" id="pub-hybrid">
-                    <div class="row">
-                        <div class="col-l col-xs-12 col-lg-3">
-                            <img src="projects/efficientml/hybrid-reasoning/hybrid-reasoning.png" style="width: 100%"/>
-                        </div>
-                        <div class="col-r col-xs-12 col-lg-9">
-                            <div class="pub-card-body">
-                                <h5 class="title">Anatomy of a Hybrid Mind: Deconstructing Hybrid Reasoning in Large Language Models</h5>
-                                <h6 class="authors">
-                                    <u>Penghui Yang</u><sup>*</sup>,
-                                    <a target="_blank" href="https://scholar.google.com/citations?user=qLpVG2IAAAAJ">Fengzhuo Zhang</a><sup>*</sup>,
-                                    <a target="_blank" href="https://www.linkedin.com/in/yunlong-hou-1592291a4/">Yunlong Hou</a>,
-                                    <a target="_blank" href="https://p2333.github.io/">Tianyu Pang</a>,
-                                    <a target="_blank" href="https://duchao0726.github.io/">Chao Du</a>,
-                                    <a target="_blank" href="https://personal.ntu.edu.sg/boan/">Bo An</a>,
-                                    <a target="_blank" href="https://scholar.google.com/citations?user=4gFE1iYAAAAJ">Cunxiao Du</a><sup>†</sup>
-                                </h6>
-                                <p class="info">
-                                    <a target="_blank" class="conference" href="https://openreview.net/forum?id=zfZxymLbSv">Open Review 2026</a>
-                                    <a target="_blank" href="https://openreview.net/pdf?id=zfZxymLbSv">PDF</a>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pub-card" data-topic="ai4science" data-year="2025" data-selected="false">
-                    <div class="row">
-                        <div class="col-l col-xs-12 col-lg-3">
-                            <img src="projects/ai4science/MATAI/matai.png" style="width: 100%"/>
-                        </div>
-                        <div class="col-r col-xs-12 col-lg-9">
-                            <div class="pub-card-body">
-                                <h5 class="title">MATAI: A Generalist Machine Learning Framework for Property Prediction and Inverse Design of Advanced Alloys</h5>
-                                <h6 class="authors">
-                                    <a target="_blank" href="https://ycdeng-ntu.github.io/">Yanchen Deng</a><sup>*</sup>,
-                                    <a>Chendong Zhao</a><sup>*</sup>,
-                                    <a target="_blank" href="https://scholar.google.com/citations?user=3bar1jIAAAAJ">Yixuan Li</a><sup>*</sup>,
-                                    <a target="_blank" href="https://bjtang-001.github.io/">Bijun Tang</a><sup>†</sup>,
-                                    <a target="_blank" href="https://rainwangphy.github.io/">Xinrun Wang</a><sup>†</sup>,
-                                    <a>Zhonghan Zhang</a>,
-                                    <a target="_blank" href="https://scholar.google.com/citations?user=IBsjUmsAAAAJ">Yuhao Lu</a>,
-                                    <u>Penghui Yang</u>,
-                                    <a target="_blank" href="https://jianguo99.github.io/">Jianguo Huang</a>,
-                                    <a>Yushan Xiao</a>,
-                                    <a target="_blank" href="https://dr.ntu.edu.sg/entities/person/Guan-Cuntai">Cuntai Guan</a><sup>†</sup>,
-                                    <a target="_blank" href="https://www3.ntu.edu.sg/home/z.liu/index.html">Zheng Liu</a><sup>†</sup>,
-                                    <a target="_blank" href="https://personal.ntu.edu.sg/boan/">Bo An</a><sup>†</sup>
-                                </h6>
-                                <p class="info">
-                                    <a target="_blank" class="conference">arXiv 2025</a>
-                                    <a target="_blank" href="https://arxiv.org/abs/2511.10108">arXiv</a> | <a target="_blank" href="https://arxiv.org/pdf/2511.10108">PDF</a>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pub-card" data-topic="ai4science" data-year="2025" data-selected="true" id="pub-automat">
-                    <div class="row">
-                        <div class="col-l col-xs-12 col-lg-3">
-                            <img src="projects/ai4science/AutoMAT/automat.jpg" style="width: 100%"/>
-                        </div>
-                        <div class="col-r col-xs-12 col-lg-9">
-                            <div class="pub-card-body">
-                                <h5 class="title">Autonomous Multi-objective Alloy Design through Simulation-guided Optimization</h5>
-                                <h6 class="authors">
-                                    <u>Penghui Yang</u><sup>*</sup>,
-                                    <a>Chendong Zhao</a><sup>*</sup>,
-                                    <a target="_blank" href="https://bjtang-001.github.io/">Bijun Tang</a><sup>†</sup>,
-                                    <a>Zhonghan Zhang</a>,
-                                    <a target="_blank" href="https://rainwangphy.github.io/">Xinrun Wang</a><sup>†</sup>,
-                                    <a target="_blank" href="https://ycdeng-ntu.github.io/">Yanchen Deng</a>,
-                                    <a target="_blank" href="https://scholar.google.com/citations?user=So-3G1IAAAAJ&hl">Xuyu Dong</a>,
-                                    <a target="_blank" href="https://scholar.google.com/citations?user=IBsjUmsAAAAJ">Yuhao Lu</a>,
-                                    <a target="_blank" href="https://jianguo99.github.io/">Jianguo Huang</a>,
-                                    <a target="_blank" href="https://scholar.google.com/citations?user=3bar1jIAAAAJ">Yixuan Li</a>,
-                                    <a>Yushan Xiao</a>,
-                                    <a target="_blank" href="https://dr.ntu.edu.sg/entities/person/Guan-Cuntai">Cuntai Guan</a>,
-                                    <a target="_blank" href="https://www3.ntu.edu.sg/home/z.liu/index.html">Zheng Liu</a><sup>†</sup>,
-                                    <a target="_blank" href="https://personal.ntu.edu.sg/boan/">Bo An</a><sup>†</sup>
-                                </h6>
-                                <p class="info">
-                                    <a target="_blank" class="conference">arXiv 2025</a>
-                                    <a target="_blank" href="https://arxiv.org/abs/2507.16005">arXiv</a> | <a target="_blank" href="https://arxiv.org/pdf/2507.16005">PDF</a> |
-                                    <a target="_blank" href="https://github.com/penghui-yang/AutoMAT">Code</a>
-                                </p>
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pub-card" data-topic="efficientml" data-year="2025" data-selected="true" id="pub-dhkd">
-                    <div class="row">
-                        <div class="col-l col-xs-12 col-lg-3">
-                            <img src="projects/efficientml/dhkd/dhkd.png" style="width: 100%"/>
-                        </div>
-                        <div class="col-r col-xs-12 col-lg-9">
-                            <div class="pub-card-body">
-                                <h5 class="title">Dual-Head Knowledge Distillation: Enhancing Logits Utilization with an Auxiliary Head</h5>
-                                <h6 class="authors">
-                                    <u>Penghui Yang</u>,
-                                    <a target="_blank" href="https://chenchenzong.github.io/">Chen-Chen Zong</a>,
-                                    <a target="_blank" href="http://parnec.nuaa.edu.cn/huangsj/">Sheng-Jun Huang</a>,
-                                    <a target="_blank" href="https://lfeng1995.github.io/">Lei Feng</a><sup>†</sup>,
-                                    <a target="_blank" href="https://personal.ntu.edu.sg/boan/">Bo An</a>
-                                </h6>
-                                <p class="info">
-                                    <a target="_blank" href="https://doi.org/10.1145/3711896.3736915" class="conference">KDD 2025 Oral</a>
-                                    <a target="_blank" href="https://arxiv.org/abs/2411.08937">arXiv</a> | <a target="_blank" href="https://arxiv.org/pdf/2411.08937">PDF</a> |
-                                    <a target="_blank" href="https://github.com/penghui-yang/DHKD">Code</a> |
-                                    <a target="_blank" href="projects/efficientml/dhkd/poster_kdd25_dhkd.pdf">Poster</a>
-                                </p>
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pub-card" data-topic="others" data-year="2025" data-selected="false">
-                    <div class="row">
-                        <div class="col-l col-xs-12 col-lg-3">
-                            <img src="projects/others/FedDLAD/FedDLAD.png" style="width: 100%"/>
-                        </div>
-                        <div class="col-r col-xs-12 col-lg-9">
-                            <div class="pub-card-body">
-                                <h5 class="title">FedDLAD: A Federated Learning Dual-Layer Anomaly Detection Framework for Enhancing Resilience Against Backdoor Attacks</h5>
-                                <h6 class="authors">
-                                    <a target="_blank" href="https://dblp.org/pid/223/9660.html">Binbin Ding</a>,
-                                    <u>Penghui Yang</u>,
-                                    <a target="_blank" href="http://parnec.nuaa.edu.cn/huangsj/">Sheng-Jun Huang</a><sup>†</sup>
-                                </h6>
-                                <p class="info">
-                                    <a target="_blank" href="https://www.ijcai.org/proceedings/2025/559" class="conference">IJCAI 2025</a>
-                                    <a target="_blank" href="https://www.ijcai.org/proceedings/2025/0559.pdf">PDF</a> |
-                                    <a target="_blank" href="https://github.com/dingbinb/FedDLAD">Code</a>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pub-card" data-topic="others" data-year="2025" data-selected="false">
-                    <div class="row">
-                        <div class="col-l col-xs-12 col-lg-3">
-                            <img src="projects/others/FLAIN/FLAIN.png" style="width: 100%"/>
-                        </div>
-                        <div class="col-r col-xs-12 col-lg-9">
-                            <div class="pub-card-body">
-                                <h5 class="title">FLAIN: Mitigating Backdoor Attacks in Federated Learning via Flipping Weight Updates of Low-Activation Input Neurons</h5>
-                                <h6 class="authors">
-                                    <a target="_blank" href="https://dblp.org/pid/223/9660.html">Binbin Ding</a>,
-                                    <u>Penghui Yang</u>,
-                                    <a target="_blank" href="http://parnec.nuaa.edu.cn/huangsj/">Sheng-Jun Huang</a><sup>†</sup>
-                                </h6>
-                                <p class="info">
-                                    <a target="_blank" href="https://doi.org/10.1145/3731715.3733342" class="conference">ICMR 2025</a>
-                                    <a target="_blank" href="https://arxiv.org/abs/2408.08655">arXiv</a> | <a target="_blank" href="https://arxiv.org/pdf/2408.08655">PDF</a> |
-                                    <a target="_blank" href="https://github.com/dingbinb/FLAIN">Code</a>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pub-card" data-topic="others" data-year="2025" data-selected="false">
-                    <div class="row">
-                        <div class="col-l col-xs-12 col-lg-3">
-                            <img src="projects/others/OpenAda/OpenAda.png" style="width: 100%"/>
-                        </div>
-                        <div class="col-r col-xs-12 col-lg-9">
-                            <div class="pub-card-body">
-                                <h5 class="title">A Unified Open Adapter for Open-World Noisy Label Learning: Data-Centric and Learning-Based Insights</h5>
-                                <h6 class="authors">
-                                    <a target="_blank" href="https://chenchenzong.github.io/">Chen-Chen Zong</a>,
-                                    <u>Penghui Yang</u>,
-                                    <a target="_blank" href="https://xiemk.github.io/">Ming-Kun Xie</a>,
-                                    <a target="_blank" href="http://parnec.nuaa.edu.cn/huangsj/">Sheng-Jun Huang</a><sup>†</sup>
-                                </h6>
-                                <p class="info">
-                                    <a target="_blank" href="https://ieeexplore.ieee.org/document/10925362" class="conference">TCSVT 2025</a>
-                                    <a target="_blank" href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=10925362">PDF</a> |
-                                    <a target="_blank" href="https://github.com/chenchenzong/OpenAda">Code</a>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pub-card" data-topic="efficientml" data-year="2025" data-selected="false" id="pub-sailor2">
-                    <div class="row">
-                        <div class="col-l col-xs-12 col-lg-3">
-                            <img src="projects/efficientml/sailor2/sailor2.png" style="width: 40%"/>
-                        </div>
-                        <div class="col-r col-xs-12 col-lg-9">
-                            <div class="pub-card-body">
-                                <h5 class="title">Sailor2: Sailing in South-East Asia with Inclusive Multilingual LLMs</h5>
-                                <h6 class="authors">
-                                    Sailor2 Team
-                                </h6>
-                                <p class="info">
-                                    <a target="_blank" class="conference">arXiv 2025</a>
-                                    <a target="_blank" href="https://arxiv.org/abs/2502.12982">arXiv</a> | <a target="_blank" href="https://arxiv.org/pdf/2502.12982">PDF</a> |
-                                    <a target="_blank" href="https://sea-sailor.github.io/blog/sailor2/">Project Page</a> |
-                                    <a target="_blank" href="https://github.com/sail-sg/sailor2">Code</a>
-                                </p>
-                                <p style="margin:4px 0 0;font-size:.9rem;color:#666">Contributed speculative decoding to Sailor2.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pub-card" data-topic="efficientml" data-year="2023" data-selected="true" id="pub-2023-1">
-                    <div class="row">
-                        <div class="col-l col-xs-12 col-lg-3">
-                            <img src="projects/efficientml/mlkd/LED.jpg" style="width: 100%" />
-                        </div>
-                        <div class="col-r col-xs-12 col-lg-9">
-                            <div class="pub-card-body">
-                                <h5 class="title">Multi-Label Knowledge Distillation</h5>
-                                <h6 class="authors">
-                                    <u>Penghui Yang<sup>*</sup></u>,
-                                    <a target="_blank" href="https://xiemk.github.io/">Ming-Kun Xie<sup>*</sup></a>,
-                                    <a target="_blank" href="https://chenchenzong.github.io/">Chen-Chen Zong</a>,
-                                    <a target="_blank" href="https://lfeng1995.github.io/">Lei Feng</a>,
-                                    <a target="_blank" href="https://niug1984.github.io/">Gang Niu</a>,
-                                    <a target="_blank" href="https://www.ms.k.u-tokyo.ac.jp/sugi/">Masashi Sugiyama</a>,
-                                    <a target="_blank" href="http://parnec.nuaa.edu.cn/huangsj/">Sheng-Jun Huang</a><sup>†</sup>
-                                </h6>
-                            <p class="info">
-                                <a target="_blank" href="https://openaccess.thecvf.com/content/ICCV2023/html/Yang_Multi-Label_Knowledge_Distillation_ICCV_2023_paper.html" class="conference">ICCV 2023</a>
-                                <a target="_blank" href="https://arxiv.org/abs/2308.06453">arXiv</a> | <a target="_blank" href="https://arxiv.org/pdf/2308.06453">PDF</a> |
-                                <a target="_blank" href="https://github.com/penghui-yang/L2D">Code</a> |
-                                <a target="_blank" href="projects/efficientml/mlkd/poster_iccv23_mlkd.pdf">Poster</a>
-                            </p>
-
-                        </div>
-                    </div>
-                </div>
-            </div>
+      <article class="r-card">
+        <span class="r-stage">Software-in-the-Loop</span>
+        <h3>AI for Science</h3>
+        <div class="diagram" role="img" aria-label="A neural agent proposes calculations and scientific software returns feedback for revision.">
+          <svg viewBox="0 0 240 142" aria-hidden="true">
+            <rect class="dg-box" x="24" y="8" width="192" height="34" rx="7"/>
+            <text class="dg-text" x="120" y="30" text-anchor="middle">Neural agent</text>
+            <path class="dg-line" d="M82 48 V62"/>
+            <path class="dg-line" d="M82 84 V96"/>
+            <polygon class="dg-head" points="82,102 78,94 86,94"/>
+            <text class="dg-label" x="82" y="76" text-anchor="middle">propose</text>
+            <path class="dg-line" d="M158 96 V82"/>
+            <path class="dg-line" d="M158 60 V48"/>
+            <polygon class="dg-head" points="158,42 154,50 162,50"/>
+            <text class="dg-label" x="158" y="76" text-anchor="middle">feedback</text>
+            <rect class="dg-box" x="24" y="106" width="192" height="30" rx="7"/>
+            <text class="dg-text" x="120" y="126" text-anchor="middle">Scientific software</text>
+          </svg>
         </div>
+        <p>Close the loop between neural reasoning and physics-based computation to refine designs, recover calculations, and investigate mechanisms.</p>
+        <div class="r-links"><a href="#pub-automat" data-publication-link>AutoMAT</a><span class="dot">·</span><a href="#pub-autodft" data-publication-link>AutoDFT</a><span class="dot">·</span><a href="#pub-xdft" data-publication-link>XDFT</a></div>
+      </article>
     </div>
-</div>
-<div id="footer">
-    <div class="container">
-        <br>
-        <br>
-        <p style="font-size:14px">Website template borrowed from <a target="_blank" href="https://jiayuanm.com/">Jiayuan Mao</a></p>
-        <br>
+
+    <p class="r-note"><span class="k">Related</span><a href="#pub-hybrid" data-publication-link>Understanding paired reasoning modes</a> — studying how thinking and non-thinking modes coexist within a single model.</p>
+    <p class="collab">If you are interested in collaboration, feel free to get in touch with me.</p>
+  </section>
+
+  <!-- ===== publications ===== -->
+  <section id="publications" class="wrap">
+    <div class="sec-head"><h2>Publications</h2><span class="rule"></span></div>
+
+    <div class="pub-toolbar">
+      <div class="segmented" role="group" aria-label="Publication view">
+        <button type="button" id="view-selected" aria-pressed="true">Selected</button>
+        <button type="button" id="view-date" aria-pressed="false">All by date</button>
+        <button type="button" id="view-topic" aria-pressed="false">All by topic</button>
+      </div>
+      <div class="topic-filter hide" id="topic-filter">
+        <a href="#topic-efficientml" data-topic="efficientml">Efficient ML</a>
+        <a href="#topic-ai4science" data-topic="ai4science">AI for Science</a>
+        <a href="#topic-others" data-topic="others">Others</a>
+      </div>
     </div>
-</div>
+    <p class="legend">*&nbsp;co-first author&nbsp;&nbsp;·&nbsp;&nbsp;†&nbsp;corresponding author</p>
 
+    <div class="pub-list" id="pub-list"></div>
 
-<!-- jQuery first, then Tether, then Bootstrap JS. -->
-<script src="https://code.jquery.com/jquery-3.1.1.min.js" crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/tether/1.4.0/js/tether.min.js"
-        integrity="sha384-DztdAPBWPRXSA/3eYEEUWrWCy7G5KFbe8fFjk5JAIxUYHKkDx6Qin1DkWx51bBrb" crossorigin="anonymous"></script>
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/js/bootstrap.min.js"
-        integrity="sha384-vBWWzlZJ8ea9aCX4pEW3rVHjgjt7zpkNpZk+02D9phzyeVkE+jo0ieGizqPLForn" crossorigin="anonymous"></script>
-<script type="text/javascript" src="static/js/jquery.color.min.js"></script>
-<!--script type="text/javascript" src="static/js/wave.js"></script-->
-<script type="text/javascript">
+    <!-- source of truth for publications; moved into #pub-list by script -->
+    <div id="pub-source" class="hide" hidden>
 
-$.fn.isInViewport = function() {
-    var elementTop = $(this).offset().top;
-    var elementBottom = elementTop + $(this).outerHeight();
-    var viewportTop = $(window).scrollTop();
-    var viewportBottom = viewportTop + $(window).height();
-    return elementBottom > viewportTop && elementTop < viewportBottom;
-};
+      <article class="pub" data-topic="ai4science" data-year="2027" data-selected="true" id="pub-autodft">
+        <div class="thumb"><img src="projects/ai4science/AutoDFT/autodft.png" alt="AutoDFT closed-loop multi-agent framework" loading="lazy"></div>
+        <div>
+          <h3>AutoDFT: A Closed-Loop Multi-Agent Framework for Autonomous DFT Calculations</h3>
+          <p class="authors">
+            <u>Penghui Yang</u><sup>*</sup>,
+            <span>Zhonghan Zhang</span><sup>*</sup>,
+            <a target="_blank" rel="noopener" href="https://liyue2341.github.io/">Yue Li</a><sup>*</sup>,
+            <a target="_blank" rel="noopener" href="https://rainwangphy.github.io/">Xinrun Wang</a><sup>†</sup>,
+            <a target="_blank" rel="noopener" href="https://ycdeng-ntu.github.io/">Yanchen Deng</a>,
+            <a target="_blank" rel="noopener" href="https://scholar.google.com/citations?user=IBsjUmsAAAAJ">Yuhao Lu</a>,
+            <a target="_blank" rel="noopener" href="https://bjtang-001.github.io/">Bijun Tang</a><sup>†</sup>,
+            <a target="_blank" rel="noopener" href="https://www3.ntu.edu.sg/home/z.liu/index.html">Zheng Liu</a>,
+            <a target="_blank" rel="noopener" href="https://personal.ntu.edu.sg/boan/">Bo An</a><sup>†</sup>
+          </p>
+          <p class="meta">
+            <a class="venue" target="_blank" rel="noopener" href="https://kdd2027.kdd.org/">KDD 2027</a>
+            <a class="lk" target="_blank" rel="noopener" href="https://arxiv.org/abs/2605.26179">arXiv</a><span class="bar">|</span>
+            <a class="lk" target="_blank" rel="noopener" href="https://arxiv.org/pdf/2605.26179">PDF</a><span class="bar">|</span>
+            <a class="lk" target="_blank" rel="noopener" href="https://github.com/penghui-yang/AutoDFT">Code</a>
+          </p>
+        </div>
+      </article>
 
-var allPublications = null;
+      <article class="pub" data-topic="ai4science" data-year="2026" data-selected="false" id="pub-xdft">
+        <div class="thumb"><img src="projects/ai4science/XDFT/xdft.png" alt="XDFT: experiment-simulation mismatch, executable hypotheses, and evidence-guided refinement" loading="lazy"></div>
+        <div>
+          <h3>Discovering Physical Mechanisms from Experiment-Simulation Mismatches</h3>
+          <p class="authors">
+            <a target="_blank" rel="noopener" href="https://liyue2341.github.io/">Yue Li</a>,
+            <u>Penghui Yang</u>,
+            <span>Yushan Xiao</span>,
+            <span>Zhonghan Zhang</span>,
+            <a target="_blank" rel="noopener" href="https://jianguo99.github.io/">Jianguo Huang</a>,
+            <a target="_blank" rel="noopener" href="https://scholar.google.com/citations?user=IBsjUmsAAAAJ">Yuhao Lu</a>,
+            <a target="_blank" rel="noopener" href="https://dr.ntu.edu.sg/entities/person/Guan-Cuntai">Cuntai Guan</a>,
+            <a target="_blank" rel="noopener" href="https://personal.ntu.edu.sg/boan/">Bo An</a>,
+            <a target="_blank" rel="noopener" href="https://bjtang-001.github.io/">Bijun Tang</a>,
+            <a target="_blank" rel="noopener" href="https://www3.ntu.edu.sg/home/z.liu/index.html">Zheng Liu</a>
+          </p>
+          <p class="meta">
+            <span class="venue">arXiv 2026</span>
+            <a class="lk" target="_blank" rel="noopener" href="https://arxiv.org/abs/2604.26703">arXiv</a><span class="bar">|</span>
+            <a class="lk" target="_blank" rel="noopener" href="https://arxiv.org/pdf/2604.26703">PDF</a>
+          </p>
+        </div>
+      </article>
 
-function playAllVideos() {
-  $("#pub-container video").each(function() {
-    this.play();
+      <article class="pub" data-topic="others" data-year="2026" data-selected="false">
+        <div class="thumb"><img src="projects/others/FedDCA/FedDCA.png" alt="FedDCA framework" loading="lazy"></div>
+        <div>
+          <h3>FedDCA: Robust Federated Learning via Fine-Grained Channel Anomaly Detection and Consensus-Constrained Aggregation</h3>
+          <p class="authors">
+            <a target="_blank" rel="noopener" href="https://dblp.org/pid/223/9660.html">Binbin Ding</a>,
+            <u>Penghui Yang</u>,
+            <span>Shuxian Xiong</span>,
+            <a target="_blank" rel="noopener" href="https://peipeng98.github.io/">Pei Peng</a>,
+            <span>Zeqing Ge</span>,
+            <a target="_blank" rel="noopener" href="http://parnec.nuaa.edu.cn/huangsj/">Sheng-Jun Huang</a><sup>†</sup>
+          </p>
+          <p class="meta">
+            <a class="venue" target="_blank" rel="noopener" href="https://journal.hep.com.cn/fcs/EN/10.1007/s11704-026-60188-7">Frontiers of Computer Science 2026</a>
+            <a class="lk" target="_blank" rel="noopener" href="https://journal.hep.com.cn/fcs/EN/PDF/10.1007/s11704-026-60188-7">PDF</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="pub" data-topic="ai4science" data-year="2026" data-selected="false">
+        <div class="thumb"><img src="projects/ai4science/MATAI/matai_platform.png" alt="MATAI interactive platform" loading="lazy"></div>
+        <div>
+          <h3>MATAI: A Unified Interactive Platform for AI-Driven Alloy Discovery</h3>
+          <p class="authors">
+            <a target="_blank" rel="noopener" href="https://scholar.google.com/citations?user=3bar1jIAAAAJ">Yixuan Li</a><sup>*</sup>,
+            <a target="_blank" rel="noopener" href="https://ycdeng-ntu.github.io/">Yanchen Deng</a><sup>*</sup>,
+            <span>Chendong Zhao</span><sup>*</sup>,
+            <u>Penghui Yang</u>,
+            <a target="_blank" rel="noopener" href="https://jianguo99.github.io/">Jianguo Huang</a>,
+            <a target="_blank" rel="noopener" href="https://scholar.google.com/citations?user=IBsjUmsAAAAJ">Yuhao Lu</a>,
+            <span>Yushan Xiao</span>,
+            <a target="_blank" rel="noopener" href="https://scholar.google.com/citations?user=So-3G1IAAAAJ&hl">Xuyu Dong</a>,
+            <span>Zhonghan Zhang</span>,
+            <a target="_blank" rel="noopener" href="https://dr.ntu.edu.sg/entities/person/Guan-Cuntai">Cuntai Guan</a>,
+            <a target="_blank" rel="noopener" href="https://bjtang-001.github.io/">Bijun Tang</a><sup>†</sup>,
+            <a target="_blank" rel="noopener" href="https://rainwangphy.github.io/">Xinrun Wang</a><sup>†</sup>,
+            <a target="_blank" rel="noopener" href="https://www3.ntu.edu.sg/home/z.liu/index.html">Zheng Liu</a><sup>†</sup>,
+            <a target="_blank" rel="noopener" href="https://personal.ntu.edu.sg/boan/">Bo An</a><sup>†</sup>
+          </p>
+          <p class="meta">
+            <a class="venue" target="_blank" rel="noopener" href="https://openreview.net/forum?id=XW3R3PLtx8">AI for Science Workshop @ ICML 2026</a>
+            <a class="lk" target="_blank" rel="noopener" href="https://openreview.net/pdf?id=XW3R3PLtx8">PDF</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="pub" data-topic="others" data-year="2026" data-selected="false">
+        <div class="thumb"><img src="projects/sigbovik/sigbovik.jpg" alt="SIGBOVIK" loading="lazy"></div>
+        <div>
+          <h3>D<sup>3</sup>AS: Dynamic Deadline-Driven Architecture Search for Chronologically Challenged Researchers</h3>
+          <p class="authors"><u>Penghui Yang</u></p>
+          <p class="meta">
+            <a class="venue" target="_blank" rel="noopener" href="https://sigbovik.org/">SIGBOVIK 2026</a>
+            <a class="lk" target="_blank" rel="noopener" href="https://phyang.top/projects/sigbovik/SIGBOVIK_26.pdf">PDF</a><span class="bar">|</span>
+            <a class="lk" target="_blank" rel="noopener" href="https://sigbovik.org/2026/proceedings.pdf">Proceedings (pp. 926–928)</a>
+          </p>
+          <p class="aside">My first (and not last) attempt at rigorous nonsense. Substantially worse than useless, but funnier.</p>
+        </div>
+      </article>
+
+      <article class="pub" data-topic="efficientml" data-year="2026" data-selected="true" id="pub-longspec">
+        <div class="thumb"><img src="projects/efficientml/long-spec/long-spec.png" alt="LongSpec drafting and verification" loading="lazy"></div>
+        <div>
+          <h3>LongSpec: Long-Context Lossless Speculative Decoding with Efficient Drafting and Verification</h3>
+          <p class="authors">
+            <u>Penghui Yang</u><sup>*†</sup>,
+            <a target="_blank" rel="noopener" href="https://scholar.google.com/citations?user=4gFE1iYAAAAJ">Cunxiao Du</a><sup>*†</sup>,
+            <a target="_blank" rel="noopener" href="https://scholar.google.com/citations?user=qLpVG2IAAAAJ">Fengzhuo Zhang</a><sup>†</sup>,
+            <a target="_blank" rel="noopener" href="https://charles-haonan-wang.me/">Haonan Wang</a>,
+            <a target="_blank" rel="noopener" href="https://p2333.github.io/">Tianyu Pang</a>,
+            <a target="_blank" rel="noopener" href="https://duchao0726.github.io/">Chao Du</a>,
+            <a target="_blank" rel="noopener" href="https://personal.ntu.edu.sg/boan/">Bo An</a>
+          </p>
+          <p class="meta">
+            <a class="venue" target="_blank" rel="noopener" href="https://aclanthology.org/2026.acl-long.83/">ACL 2026 Oral</a>
+            <a class="lk" target="_blank" rel="noopener" href="https://arxiv.org/abs/2502.17421">arXiv</a><span class="bar">|</span>
+            <a class="lk" target="_blank" rel="noopener" href="https://arxiv.org/pdf/2502.17421">PDF</a><span class="bar">|</span>
+            <a class="lk" target="_blank" rel="noopener" href="https://sail-sg.github.io/LongSpec">Project Page</a><span class="bar">|</span>
+            <a class="lk" target="_blank" rel="noopener" href="https://github.com/sail-sg/LongSpec">Code</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="pub" data-topic="ai4science" data-year="2026" data-selected="false">
+        <div class="thumb"><img src="projects/ai4science/MatSeek/matseek.png" alt="MatSeek framework" loading="lazy"></div>
+        <div>
+          <h3>MatSeek: An Automated Knowledge-Driven Framework for Materials Research</h3>
+          <p class="authors">
+            <a target="_blank" rel="noopener" href="https://jianguo99.github.io/">Jianguo Huang</a><sup>*</sup>,
+            <a target="_blank" rel="noopener" href="https://scholar.google.com/citations?user=So-3G1IAAAAJ">Xuyu Dong</a><sup>*</sup>,
+            <a target="_blank" rel="noopener" href="https://scholar.google.com/citations?user=IBsjUmsAAAAJ">Yuhao Lu</a>,
+            <a target="_blank" rel="noopener" href="https://ycdeng-ntu.github.io/">Yanchen Deng</a>,
+            <span>Chendong Zhao</span>,
+            <u>Penghui Yang</u>,
+            <span>Zhonghan Zhang</span>,
+            <a target="_blank" rel="noopener" href="https://scholar.google.com/citations?user=3bar1jIAAAAJ">Yixuan Li</a>,
+            <span>Yushan Xiao</span>,
+            <a target="_blank" rel="noopener" href="https://dr.ntu.edu.sg/entities/person/Guan-Cuntai">Cuntai Guan</a><sup>†</sup>,
+            <a target="_blank" rel="noopener" href="https://bjtang-001.github.io/">Bijun Tang</a><sup>†</sup>,
+            <a target="_blank" rel="noopener" href="https://rainwangphy.github.io/">Xinrun Wang</a><sup>†</sup>,
+            <a target="_blank" rel="noopener" href="https://www3.ntu.edu.sg/home/z.liu/index.html">Zheng Liu</a><sup>†</sup>,
+            <a target="_blank" rel="noopener" href="https://personal.ntu.edu.sg/boan/">Bo An</a><sup>†</sup>
+          </p>
+          <p class="meta">
+            <a class="venue" target="_blank" rel="noopener" href="https://openreview.net/forum?id=Tc2vIWAfy4">AI for Accelerated Materials Discovery Workshop @ ICLR 2026</a>
+            <a class="lk" target="_blank" rel="noopener" href="https://openreview.net/pdf?id=Tc2vIWAfy4">PDF</a>
+          </p>
+          <p class="meta">
+            <a class="venue" target="_blank" rel="noopener" href="https://openreview.net/forum?id=xcHyAzQLSU">AI4X — Accelerate Conference 2026</a>
+            <a class="lk" target="_blank" rel="noopener" href="https://openreview.net/pdf?id=xcHyAzQLSU">PDF</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="pub" data-topic="efficientml" data-year="2026" data-selected="false" id="pub-hybrid">
+        <div class="thumb"><img src="projects/efficientml/hybrid-reasoning/hybrid-reasoning.png" alt="Hybrid reasoning analysis" loading="lazy"></div>
+        <div>
+          <h3>Anatomy of a Hybrid Mind: Deconstructing Hybrid Reasoning in Large Language Models</h3>
+          <p class="authors">
+            <u>Penghui Yang</u><sup>*</sup>,
+            <a target="_blank" rel="noopener" href="https://scholar.google.com/citations?user=qLpVG2IAAAAJ">Fengzhuo Zhang</a><sup>*</sup>,
+            <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/yunlong-hou-1592291a4/">Yunlong Hou</a>,
+            <a target="_blank" rel="noopener" href="https://p2333.github.io/">Tianyu Pang</a>,
+            <a target="_blank" rel="noopener" href="https://duchao0726.github.io/">Chao Du</a>,
+            <a target="_blank" rel="noopener" href="https://personal.ntu.edu.sg/boan/">Bo An</a>,
+            <a target="_blank" rel="noopener" href="https://scholar.google.com/citations?user=4gFE1iYAAAAJ">Cunxiao Du</a><sup>†</sup>
+          </p>
+          <p class="meta">
+            <a class="venue" target="_blank" rel="noopener" href="https://openreview.net/forum?id=zfZxymLbSv">Open Review 2026</a>
+            <a class="lk" target="_blank" rel="noopener" href="https://openreview.net/pdf?id=zfZxymLbSv">PDF</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="pub" data-topic="ai4science" data-year="2025" data-selected="false">
+        <div class="thumb"><img src="projects/ai4science/MATAI/matai.png" alt="MATAI framework" loading="lazy"></div>
+        <div>
+          <h3>MATAI: A Generalist Machine Learning Framework for Property Prediction and Inverse Design of Advanced Alloys</h3>
+          <p class="authors">
+            <a target="_blank" rel="noopener" href="https://ycdeng-ntu.github.io/">Yanchen Deng</a><sup>*</sup>,
+            <span>Chendong Zhao</span><sup>*</sup>,
+            <a target="_blank" rel="noopener" href="https://scholar.google.com/citations?user=3bar1jIAAAAJ">Yixuan Li</a><sup>*</sup>,
+            <a target="_blank" rel="noopener" href="https://bjtang-001.github.io/">Bijun Tang</a><sup>†</sup>,
+            <a target="_blank" rel="noopener" href="https://rainwangphy.github.io/">Xinrun Wang</a><sup>†</sup>,
+            <span>Zhonghan Zhang</span>,
+            <a target="_blank" rel="noopener" href="https://scholar.google.com/citations?user=IBsjUmsAAAAJ">Yuhao Lu</a>,
+            <u>Penghui Yang</u>,
+            <a target="_blank" rel="noopener" href="https://jianguo99.github.io/">Jianguo Huang</a>,
+            <span>Yushan Xiao</span>,
+            <a target="_blank" rel="noopener" href="https://dr.ntu.edu.sg/entities/person/Guan-Cuntai">Cuntai Guan</a><sup>†</sup>,
+            <a target="_blank" rel="noopener" href="https://www3.ntu.edu.sg/home/z.liu/index.html">Zheng Liu</a><sup>†</sup>,
+            <a target="_blank" rel="noopener" href="https://personal.ntu.edu.sg/boan/">Bo An</a><sup>†</sup>
+          </p>
+          <p class="meta">
+            <span class="venue">arXiv 2025</span>
+            <a class="lk" target="_blank" rel="noopener" href="https://arxiv.org/abs/2511.10108">arXiv</a><span class="bar">|</span>
+            <a class="lk" target="_blank" rel="noopener" href="https://arxiv.org/pdf/2511.10108">PDF</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="pub" data-topic="ai4science" data-year="2025" data-selected="true" id="pub-automat">
+        <div class="thumb"><img src="projects/ai4science/AutoMAT/automat.jpg" alt="AutoMAT simulation-guided alloy design" loading="lazy"></div>
+        <div>
+          <h3>Autonomous Multi-objective Alloy Design through Simulation-guided Optimization</h3>
+          <p class="authors">
+            <u>Penghui Yang</u><sup>*</sup>,
+            <span>Chendong Zhao</span><sup>*</sup>,
+            <a target="_blank" rel="noopener" href="https://bjtang-001.github.io/">Bijun Tang</a><sup>†</sup>,
+            <span>Zhonghan Zhang</span>,
+            <a target="_blank" rel="noopener" href="https://rainwangphy.github.io/">Xinrun Wang</a><sup>†</sup>,
+            <a target="_blank" rel="noopener" href="https://ycdeng-ntu.github.io/">Yanchen Deng</a>,
+            <a target="_blank" rel="noopener" href="https://scholar.google.com/citations?user=So-3G1IAAAAJ&hl">Xuyu Dong</a>,
+            <a target="_blank" rel="noopener" href="https://scholar.google.com/citations?user=IBsjUmsAAAAJ">Yuhao Lu</a>,
+            <a target="_blank" rel="noopener" href="https://jianguo99.github.io/">Jianguo Huang</a>,
+            <a target="_blank" rel="noopener" href="https://scholar.google.com/citations?user=3bar1jIAAAAJ">Yixuan Li</a>,
+            <span>Yushan Xiao</span>,
+            <a target="_blank" rel="noopener" href="https://dr.ntu.edu.sg/entities/person/Guan-Cuntai">Cuntai Guan</a>,
+            <a target="_blank" rel="noopener" href="https://www3.ntu.edu.sg/home/z.liu/index.html">Zheng Liu</a><sup>†</sup>,
+            <a target="_blank" rel="noopener" href="https://personal.ntu.edu.sg/boan/">Bo An</a><sup>†</sup>
+          </p>
+          <p class="meta">
+            <span class="venue">arXiv 2025</span>
+            <a class="lk" target="_blank" rel="noopener" href="https://arxiv.org/abs/2507.16005">arXiv</a><span class="bar">|</span>
+            <a class="lk" target="_blank" rel="noopener" href="https://arxiv.org/pdf/2507.16005">PDF</a><span class="bar">|</span>
+            <a class="lk" target="_blank" rel="noopener" href="https://github.com/penghui-yang/AutoMAT">Code</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="pub" data-topic="efficientml" data-year="2025" data-selected="true" id="pub-dhkd">
+        <div class="thumb"><img src="projects/efficientml/dhkd/dhkd.png" alt="Dual-head knowledge distillation" loading="lazy"></div>
+        <div>
+          <h3>Dual-Head Knowledge Distillation: Enhancing Logits Utilization with an Auxiliary Head</h3>
+          <p class="authors">
+            <u>Penghui Yang</u>,
+            <a target="_blank" rel="noopener" href="https://chenchenzong.github.io/">Chen-Chen Zong</a>,
+            <a target="_blank" rel="noopener" href="http://parnec.nuaa.edu.cn/huangsj/">Sheng-Jun Huang</a>,
+            <a target="_blank" rel="noopener" href="https://lfeng1995.github.io/">Lei Feng</a><sup>†</sup>,
+            <a target="_blank" rel="noopener" href="https://personal.ntu.edu.sg/boan/">Bo An</a>
+          </p>
+          <p class="meta">
+            <a class="venue" target="_blank" rel="noopener" href="https://doi.org/10.1145/3711896.3736915">KDD 2025 Oral</a>
+            <a class="lk" target="_blank" rel="noopener" href="https://arxiv.org/abs/2411.08937">arXiv</a><span class="bar">|</span>
+            <a class="lk" target="_blank" rel="noopener" href="https://arxiv.org/pdf/2411.08937">PDF</a><span class="bar">|</span>
+            <a class="lk" target="_blank" rel="noopener" href="https://github.com/penghui-yang/DHKD">Code</a><span class="bar">|</span>
+            <a class="lk" target="_blank" rel="noopener" href="projects/efficientml/dhkd/poster_kdd25_dhkd.pdf">Poster</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="pub" data-topic="others" data-year="2025" data-selected="false">
+        <div class="thumb"><img src="projects/others/FedDLAD/FedDLAD.png" alt="FedDLAD framework" loading="lazy"></div>
+        <div>
+          <h3>FedDLAD: A Federated Learning Dual-Layer Anomaly Detection Framework for Enhancing Resilience Against Backdoor Attacks</h3>
+          <p class="authors">
+            <a target="_blank" rel="noopener" href="https://dblp.org/pid/223/9660.html">Binbin Ding</a>,
+            <u>Penghui Yang</u>,
+            <a target="_blank" rel="noopener" href="http://parnec.nuaa.edu.cn/huangsj/">Sheng-Jun Huang</a><sup>†</sup>
+          </p>
+          <p class="meta">
+            <a class="venue" target="_blank" rel="noopener" href="https://www.ijcai.org/proceedings/2025/559">IJCAI 2025</a>
+            <a class="lk" target="_blank" rel="noopener" href="https://www.ijcai.org/proceedings/2025/0559.pdf">PDF</a><span class="bar">|</span>
+            <a class="lk" target="_blank" rel="noopener" href="https://github.com/dingbinb/FedDLAD">Code</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="pub" data-topic="others" data-year="2025" data-selected="false">
+        <div class="thumb"><img src="projects/others/FLAIN/FLAIN.png" alt="FLAIN method" loading="lazy"></div>
+        <div>
+          <h3>FLAIN: Mitigating Backdoor Attacks in Federated Learning via Flipping Weight Updates of Low-Activation Input Neurons</h3>
+          <p class="authors">
+            <a target="_blank" rel="noopener" href="https://dblp.org/pid/223/9660.html">Binbin Ding</a>,
+            <u>Penghui Yang</u>,
+            <a target="_blank" rel="noopener" href="http://parnec.nuaa.edu.cn/huangsj/">Sheng-Jun Huang</a><sup>†</sup>
+          </p>
+          <p class="meta">
+            <a class="venue" target="_blank" rel="noopener" href="https://doi.org/10.1145/3731715.3733342">ICMR 2025</a>
+            <a class="lk" target="_blank" rel="noopener" href="https://arxiv.org/abs/2408.08655">arXiv</a><span class="bar">|</span>
+            <a class="lk" target="_blank" rel="noopener" href="https://arxiv.org/pdf/2408.08655">PDF</a><span class="bar">|</span>
+            <a class="lk" target="_blank" rel="noopener" href="https://github.com/dingbinb/FLAIN">Code</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="pub" data-topic="others" data-year="2025" data-selected="false">
+        <div class="thumb"><img src="projects/others/OpenAda/OpenAda.png" alt="Open Adapter" loading="lazy"></div>
+        <div>
+          <h3>A Unified Open Adapter for Open-World Noisy Label Learning: Data-Centric and Learning-Based Insights</h3>
+          <p class="authors">
+            <a target="_blank" rel="noopener" href="https://chenchenzong.github.io/">Chen-Chen Zong</a>,
+            <u>Penghui Yang</u>,
+            <a target="_blank" rel="noopener" href="https://xiemk.github.io/">Ming-Kun Xie</a>,
+            <a target="_blank" rel="noopener" href="http://parnec.nuaa.edu.cn/huangsj/">Sheng-Jun Huang</a><sup>†</sup>
+          </p>
+          <p class="meta">
+            <a class="venue" target="_blank" rel="noopener" href="https://ieeexplore.ieee.org/document/10925362">TCSVT 2025</a>
+            <a class="lk" target="_blank" rel="noopener" href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&amp;arnumber=10925362">PDF</a><span class="bar">|</span>
+            <a class="lk" target="_blank" rel="noopener" href="https://github.com/chenchenzong/OpenAda">Code</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="pub" data-topic="efficientml" data-year="2025" data-selected="false" id="pub-sailor2">
+        <div class="thumb thumb--icon"><img src="projects/efficientml/sailor2/sailor2.png" alt="Sailor2" loading="lazy"></div>
+        <div>
+          <h3>Sailor2: Sailing in South-East Asia with Inclusive Multilingual LLMs</h3>
+          <p class="authors">Sailor2 Team</p>
+          <p class="meta">
+            <span class="venue">arXiv 2025</span>
+            <a class="lk" target="_blank" rel="noopener" href="https://arxiv.org/abs/2502.12982">arXiv</a><span class="bar">|</span>
+            <a class="lk" target="_blank" rel="noopener" href="https://arxiv.org/pdf/2502.12982">PDF</a><span class="bar">|</span>
+            <a class="lk" target="_blank" rel="noopener" href="https://sea-sailor.github.io/blog/sailor2/">Project Page</a><span class="bar">|</span>
+            <a class="lk" target="_blank" rel="noopener" href="https://github.com/sail-sg/sailor2">Code</a>
+          </p>
+          <p class="aside">Contributed speculative decoding to Sailor2.</p>
+        </div>
+      </article>
+
+      <article class="pub" data-topic="efficientml" data-year="2023" data-selected="true" id="pub-mlkd">
+        <div class="thumb"><img src="projects/efficientml/mlkd/LED.jpg" alt="Multi-label knowledge distillation" loading="lazy"></div>
+        <div>
+          <h3>Multi-Label Knowledge Distillation</h3>
+          <p class="authors">
+            <u>Penghui Yang<sup>*</sup></u>,
+            <a target="_blank" rel="noopener" href="https://xiemk.github.io/">Ming-Kun Xie<sup>*</sup></a>,
+            <a target="_blank" rel="noopener" href="https://chenchenzong.github.io/">Chen-Chen Zong</a>,
+            <a target="_blank" rel="noopener" href="https://lfeng1995.github.io/">Lei Feng</a>,
+            <a target="_blank" rel="noopener" href="https://niug1984.github.io/">Gang Niu</a>,
+            <a target="_blank" rel="noopener" href="https://www.ms.k.u-tokyo.ac.jp/sugi/">Masashi Sugiyama</a>,
+            <a target="_blank" rel="noopener" href="http://parnec.nuaa.edu.cn/huangsj/">Sheng-Jun Huang</a><sup>†</sup>
+          </p>
+          <p class="meta">
+            <a class="venue" target="_blank" rel="noopener" href="https://openaccess.thecvf.com/content/ICCV2023/html/Yang_Multi-Label_Knowledge_Distillation_ICCV_2023_paper.html">ICCV 2023</a>
+            <a class="lk" target="_blank" rel="noopener" href="https://arxiv.org/abs/2308.06453">arXiv</a><span class="bar">|</span>
+            <a class="lk" target="_blank" rel="noopener" href="https://arxiv.org/pdf/2308.06453">PDF</a><span class="bar">|</span>
+            <a class="lk" target="_blank" rel="noopener" href="https://github.com/penghui-yang/L2D">Code</a><span class="bar">|</span>
+            <a class="lk" target="_blank" rel="noopener" href="projects/efficientml/mlkd/poster_iccv23_mlkd.pdf">Poster</a>
+          </p>
+        </div>
+      </article>
+
+    </div><!-- /#pub-source -->
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© <span id="year"></span> Penghui Yang · Layout inspired by <a target="_blank" rel="noopener" href="https://jiayuanm.com/">Jiayuan Mao</a></span>
+    <a class="to-top" href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  /* ---------- theme ---------- */
+  var root = document.documentElement;
+  var stored = null;
+  try { stored = localStorage.getItem('theme'); } catch (e) {}
+  if (stored === 'dark' || stored === 'light') {
+    root.setAttribute('data-theme', stored);
+  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    root.setAttribute('data-theme', 'dark');
+  }
+  document.getElementById('theme-btn').addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
   });
-}
 
-function publicationBySelected() {
-    var a = $("#publication-by-selected")
-    if (a.hasClass("activated")) {
-        return ;
-    }
+  /* ---------- sticky header shadow ---------- */
+  var topbar = document.getElementById('topbar');
+  var onScroll = function () { topbar.classList.toggle('is-stuck', window.scrollY > 8); };
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive: true});
 
-    $("#pub-container .subtitle a").removeClass("activated");
-    $("#pub-container .subtitle-aux a").removeClass("activated");
-    a.addClass("activated");
+  /* ---------- publications ---------- */
+  var list = document.getElementById('pub-list');
+  var source = document.getElementById('pub-source');
+  var pubs = Array.prototype.slice.call(source.querySelectorAll('.pub'));
+  var topicLinks = Array.prototype.slice.call(document.querySelectorAll('#topic-filter a'));
+  var topics = topicLinks.map(function (a) {
+    return {name: a.getAttribute('data-topic'), title: a.textContent.trim()};
+  });
+  var views = {
+    selected: document.getElementById('view-selected'),
+    date: document.getElementById('view-date'),
+    topic: document.getElementById('view-topic')
+  };
+  var topicFilter = document.getElementById('topic-filter');
+  var current = null;
 
-    $("#pub-card-container").html("");
-    for (var pubId = 0; pubId < allPublications.length; pubId++) {
-        var pub = $(allPublications[pubId]);
-        if (pub.data("selected") == true) {
-            $("#pub-card-container").append(pub);
-        }
-    }
-    playAllVideos();
-}
-
-function publicationByDate() {
-    var a = $("#publication-by-date")
-    if (a.hasClass("activated")) {
-        return ;
-    }
-
-    $("#pub-container .subtitle a").removeClass("activated");
-    $("#pub-container .subtitle-aux a").removeClass("activated");
-    a.addClass("activated");
-
-    $("#pub-card-container").html("");
-    for (var pubId = 0; pubId < allPublications.length; pubId++) {
-        if (pubId == 0 || $(allPublications[pubId-1]).data("year") != $(allPublications[pubId]).data("year")) {
-            var year = $(allPublications[pubId]).data("year");
-            $("#pub-card-container").append($("<h5 id='year-" + year.toString() + "'>" + year.toString() + "</h5>"));
-        }
-        $("#pub-card-container").append(allPublications[pubId]);
-    }
-    playAllVideos();
-}
-
-function publicationByTopicInner() {
-    var a = $("#publication-by-topic")
-    if (a.hasClass("activated")) {
-        return ;
-    }
-    $("#pub-container .subtitle a").removeClass("activated");
-    a.addClass("activated");
-
-    $("#pub-card-container").html("");
-    for (var topicId in allTopics) {
-        var topic = allTopics[topicId].name;
-        var topicTitle = allTopics[topicId].title;
-        // var topicTitle = topic.split("-").map(function (a) { return a[0].toUpperCase() + a.substr(1).toLowerCase(); }).join(" ");
-        $("#pub-card-container").append($("<h5 id='topic-" + topic + "'>" + topicTitle + "</h5>"));
-        for (var pubId = 0; pubId < allPublications.length; pubId++) {
-            var pub = $(allPublications[pubId]);
-            if (pub.data("topic").indexOf(topic) != -1) {
-                $("#pub-card-container").append(pub);
-            }
-        }
-    }
-}
-
-function publicationByTopicSpecificInner(a) {
-    if ($(a).hasClass("activated")) {
-        return false;
-    }
-
-    $("#pub-container .subtitle-aux a").removeClass("activated");
-    $(a).addClass("activated");
-}
-
-function publicationByTopic() {
-    publicationByTopicInner();
-    publicationByTopicSpecificInner($("#pub-container .subtitle-aux a:first"));
-    playAllVideos();
-    return true;
-}
-
-function publicationByTopicSpecific(a) {
-    publicationByTopicInner();
-    publicationByTopicSpecificInner(a);
-
-    var hash = a.hash;
-    $(hash).prop('id', hash.substr(1) + '-noscroll');
-    window.location.hash = hash;
-    $(hash + '-noscroll').prop('id', hash.substr(1));
-
-    if (!$(hash).isInViewport()) {
-        $('html, body').animate({
-            scrollTop: $(hash).offset().top
-        }, 1000, function(){
-        });
-    }
-
-    playAllVideos();
-    return false;
-}
-
-function toggleNews(linkElement) {
-    $("#news-more").slideToggle();
-    var e = $("#news-more-button");
-    if (e.data("expanded")) {
-        e.html("Click to hide old news ...");
-        e.data("expanded", false);
-    } else {
-        e.html("Click to show older news ...");
-        e.data("expanded", true);
-    }
-}
-
-$(function() {
-    getRealSize = function(bgImg) {
-        var img = new Image();
-        img.src = bgImg.attr("src");
-        var width = img.width,
-            height = img.height;
-        return {
-            width: width,
-            height: height
-        }
-    };
-
-    getRealWindowSize = function() {
-        var winWidth = null,
-            winHeight = null;
-        if (window.innerWidth) winWidth = window.innerWidth;
-        else if ((document.body) && (document.body.clientWidth)) winWidth = document.body.clientWidth;
-        if (window.innerHeight) winHeight = window.innerHeight;
-        else if ((document.body) && (document.body.clientHeight)) winHeight = document.body.clientHeight;
-        if (document.documentElement && document.documentElement.clientHeight && document.documentElement.clientWidth) {
-            winHeight = document.documentElement.clientHeight;
-            winWidth = document.documentElement.clientWidth
-        }
-        return {
-            width: winWidth,
-            height: winHeight
-        }
-    };
-
-    fullBg = function() {
-        var bgImg = $("#background");
-        var mainContainer = $("#main");
-        var firstFire = null;
-
-        if (bgImg.length == 0) {
-            return ;
-        }
-
-        function resizeImg() {
-            var realSize = getRealSize(bgImg);
-            var imgWidth = realSize.width;
-            var imgHeight = realSize.height;
-
-            if (imgWidth == 0 || imgHeight == 0) {
-                setTimeout(function() {
-                    resizeImg();
-                }, 200);
-            }
-
-            console.log(realSize);
-            var realWinSize = getRealWindowSize();
-            var winWidth = realWinSize.width;
-            var winHeight = realWinSize.height;
-            var widthRatio = winWidth / imgWidth;
-            var heightRatio = winHeight / imgHeight;
-            console.log(realWinSize);
-            if (widthRatio > heightRatio) {
-                bgImg.width(imgWidth * widthRatio + 'px').height(imgHeight * widthRatio + 'px').css({'top':
-                    -(imgHeight * widthRatio - winHeight) / 10 * 5 + 'px', 'left': '0'})
-            } else {
-                bgImg.width(imgWidth * heightRatio + 'px').height(imgHeight * heightRatio + 'px').css({'left':
-                    -(imgWidth * heightRatio - winWidth) / 10 * 3 + 'px', 'top': '0'})
-            }
-            // mainContainer.css({
-            //     width: winWidth,
-            //     height: winHeight
-            // });
-        }
-
-        resizeImg();
-        window.onresize = function() {
-            if (firstFire === null) {
-                firstFire = setTimeout(function() {
-                    resizeImg();
-                    firstFire = null
-                }, 100)
-            }
-        }
-    };
-
-    targetColor = $("#main-content-container .name").css("color");
-    animatedLink = function(speed) {
-        $("#main-content-container .col-link li").hover(function() {
-            $(this).find('.icon').animate({
-                color: targetColor,
-                borderColor: targetColor
-            }, speed);
-            $(this).find('.caption').animate({
-                color: targetColor
-            })
-        }, function() {
-            $(this).find('.icon').animate({
-                borderColor: '#cccccc',
-                color: '#cccccc'
-            }, speed);
-            $(this).find('.caption').animate({
-                color: '#cccccc'
-            })
-        })
-    };
-
-    // fullBg();
-    // animatedLink(400);
-
-    allPublications = $("#pub-card-container .pub-card");
-    allTopicsLink = $("#pub-container .subtitle-aux a");
-    allTopics = [];
-    for (var topicId = 0; topicId < allTopicsLink.length; topicId++) {
-        allTopics.push({name: $(allTopicsLink[topicId]).data("topic"), title: $(allTopicsLink[topicId]).html()});
-    }
-
-    function revealPublication(hash) {
-        if (!/^#pub-[a-z0-9-]+$/.test(hash)) return;
-        if (!document.getElementById(hash.slice(1))) publicationByDate();
-        var paper = document.getElementById(hash.slice(1));
-        if (paper) paper.scrollIntoView({block: 'start'});
-    }
-    document.querySelectorAll('[data-publication-link]').forEach(function(link) {
-        link.addEventListener('click', function(event) {
-            event.preventDefault();
-            var hash = link.getAttribute('href');
-            revealPublication(hash);
-            history.replaceState(null, '', hash);
-        });
+  function heading(id, text) {
+    var h = document.createElement('h3');
+    h.className = 'group-head';
+    if (id) h.id = id;
+    h.textContent = text;
+    return h;
+  }
+  function setView(name) {
+    Object.keys(views).forEach(function (k) {
+      views[k].setAttribute('aria-pressed', String(k === name));
     });
-    window.addEventListener('hashchange', function() { revealPublication(window.location.hash); });
-    $("#publication-by-selected").click();
-    // $("#publication-by-date").click();
-    $("#pub-card-container").removeClass("hide");
-    revealPublication(window.location.hash);
-});
+    topicFilter.classList.toggle('hide', name !== 'topic');
+    current = name;
+  }
+  function render(name) {
+    list.textContent = '';
+    if (name === 'selected') {
+      pubs.forEach(function (p) { if (p.getAttribute('data-selected') === 'true') list.appendChild(p); });
+    } else if (name === 'date') {
+      var year = null;
+      pubs.forEach(function (p) {
+        var y = p.getAttribute('data-year');
+        if (y !== year) { year = y; list.appendChild(heading('year-' + y, y)); }
+        list.appendChild(p);
+      });
+    } else {
+      topics.forEach(function (t) {
+        list.appendChild(heading('topic-' + t.name, t.title));
+        pubs.forEach(function (p) {
+          if (p.getAttribute('data-topic').indexOf(t.name) !== -1) list.appendChild(p);
+        });
+      });
+    }
+    setView(name);
+  }
+
+  views.selected.addEventListener('click', function () { if (current !== 'selected') render('selected'); });
+  views.date.addEventListener('click', function () { if (current !== 'date') render('date'); });
+  views.topic.addEventListener('click', function () {
+    if (current !== 'topic') render('topic');
+    markTopic(topicLinks[0]);
+  });
+
+  function markTopic(a) {
+    topicLinks.forEach(function (l) { l.classList.toggle('active', l === a); });
+  }
+  topicLinks.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (current !== 'topic') render('topic');
+      markTopic(a);
+      var target = document.getElementById('topic-' + a.getAttribute('data-topic'));
+      if (target) target.scrollIntoView({behavior: 'smooth', block: 'start'});
+    });
+  });
+
+  /* ---------- deep links to a paper ---------- */
+  var legacyIds = {'pub-2023-1': 'pub-mlkd'}; // keep old deep links working
+  function reveal(hash) {
+    if (!/^#pub-[a-z0-9-]+$/.test(hash)) return;
+    var id = hash.slice(1);
+    if (legacyIds[id]) id = legacyIds[id];
+    if (!document.getElementById(id) || !list.contains(document.getElementById(id))) render('date');
+    var paper = document.getElementById(id);
+    if (!paper) return;
+    paper.scrollIntoView({behavior: 'smooth', block: 'start'});
+    paper.classList.add('flash');
+    setTimeout(function () { paper.classList.remove('flash'); }, 2200);
+  }
+  document.querySelectorAll('[data-publication-link]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      var hash = link.getAttribute('href');
+      reveal(hash);
+      history.replaceState(null, '', hash);
+    });
+  });
+  window.addEventListener('hashchange', function () { reveal(location.hash); });
+
+  render('selected');
+  reveal(location.hash);
+
+  /* ---------- nav highlight ---------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var sections = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        navLinks.forEach(function (a, i) { a.classList.toggle('active', sections[i] === en.target); });
+      });
+    }, {rootMargin: '-60px 0px -70% 0px'});
+    sections.forEach(function (s) { if (s) io.observe(s); });
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
 </script>
 </body>
 </html>
